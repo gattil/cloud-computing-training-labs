@@ -9,6 +9,14 @@ AWSTemplateFormatVersion: '2010-09-09'
 # This enables simplified serverless resource definitions
 Transform: AWS::Serverless-2016-10-31
 
+# Parameters are values passed in at deploy time
+# SeatPrefix is your personal prefix (for example s07). deploy.sh fills it in,
+# so that every student's function has a different name in the shared account.
+Parameters:
+  SeatPrefix:
+    Type: String
+    Default: local
+
 # Resources section defines the AWS services your application needs
 Resources:
   # Define a Lambda function resource
@@ -31,6 +39,13 @@ Resources:
       # CodeUri tells SAM where to find your source code
       # '.' means current directory (where this template.yaml file is located)
       CodeUri: .
+
+      # FunctionName is the name you will see in the AWS console
+      FunctionName: !Sub "${SeatPrefix}-fasta-validator"
+
+      # Role is the identity your function runs as (what it is allowed to do).
+      # It was created for you in advance; it may only write logs.
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
       
       # Optional properties you could add:
       # Timeout: 30                    # Function timeout in seconds

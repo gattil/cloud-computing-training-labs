@@ -2,36 +2,63 @@
 
 > **A beginner-friendly journey from traditional programming to cloud-native development**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/your-username/cloud-training-labs)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/gattil/Cloud-Computing-Training-Labs)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://python.org)
 [![AWS](https://img.shields.io/badge/AWS-Lambda-orange?logo=amazon-aws)](https://aws.amazon.com/lambda/)
-[![GCP](https://img.shields.io/badge/GCP-Cloud%20Run-blue?logo=google-cloud)](https://cloud.google.com/run)
+[![Docker](https://img.shields.io/badge/Docker-containers-2496ED?logo=docker)](https://docs.docker.com/)
 
 ## 🎯 Who This Is For
 
 **Perfect if you are:**
-- A traditional programmer wanting to learn cloud development
-- A student exploring serverless and containerized applications
-- Someone transitioning from on-premise to cloud-native solutions
-- New to AWS Lambda, Google Cloud Run, Docker, or Flask
+- A life-science student who wants to run code in the cloud
+- Someone with a little Python experience, or none at all
+- Curious about serverless functions, containers and web services
+- New to AWS Lambda, Docker, or Flask
 
-**No prior cloud experience required!** We start from the basics and build up your knowledge step by step.
+**No prior cloud experience required!** We start from the basics and build up step by step.
 
 ---
 
 ## 📚 What You'll Learn
 
-This training takes you on a progressive journey from traditional programming to modern cloud-native development. You'll start by learning how cloud functions work with AWS Lambda, where your code runs without managing servers. Then you'll discover how to build web services using Flask, creating APIs that can handle multiple requests simultaneously. Next, you'll explore containerization with Docker, learning how to package your applications so they run consistently anywhere. Finally, you'll deploy your containerized services to Google Cloud Run, experiencing the power of serverless container platforms that automatically scale based on demand.
+This training goes step by step from plain Python to cloud services. First you learn how cloud functions work with AWS Lambda: your code runs without a server you manage. Then you build a small web service with Flask. Next you pack it in a Docker container, so it runs the same everywhere. Finally you run that container on AWS Lambda with a public URL that anyone can call.
 
 ### Core Concepts Covered
 
 | Concept | Traditional Approach | Cloud Approach | Benefits |
 |---------|---------------------|----------------|----------|
-| **Function Execution** | Run on your server | AWS Lambda | No server management, pay per use |
-| **Web Services** | Deploy to server | Google Cloud Run | Auto-scaling, containerized |
+| **Function Execution** | Run on your server | AWS Lambda function | No server management, pay per use |
+| **Web Services** | Deploy to a server | Container on AWS Lambda with a public URL | Auto-scaling, runs anywhere |
 | **Dependencies** | Install on server | Docker containers | Consistent environments |
 | **Scaling** | Manual server setup | Automatic | Handle traffic spikes effortlessly |
+
+---
+
+## 🚀 Getting started in class
+
+You do not install anything. You do not need your own AWS account.
+
+1. Open the **course portal** (the URL is given in class). Sign in with any email, register, and enter the **class code**.
+2. Click **Open AWS workspace**. This opens **AWS CloudShell**: a terminal in your browser, already signed in to AWS, in region eu-west-1. Python, git, Docker, the AWS CLI and the SAM CLI are already installed.
+3. In CloudShell, get the code:
+   ```bash
+   git clone https://github.com/gattil/Cloud-Computing-Training-Labs.git && cd Cloud-Computing-Training-Labs/"Day 1"
+   ```
+4. Start with Lab 1:
+   ```bash
+   cd "Lab 1 - AWS Lambda functions"
+   ```
+
+**Good to know:**
+- You are a **seat** (for example `s07`). Everything you deploy gets your seat as a prefix automatically. You never type it.
+- **Open AWS console** in the portal opens the AWS website, for looking around.
+- Already signed in to another AWS account in the same browser? Use a private (incognito) window.
+- For security, a session lasts 1 hour. Click the portal button again to get back in. Your files in CloudShell are kept.
+
+### Working on your own laptop instead
+
+The local parts also work on your laptop with Python 3.12: the pytest tests in Lab 1 and running Flask in Lab 2 (`pip install -r requirements.txt`, then `pytest ...` or `python main.py`). Deploying to AWS needs the course workspace, so use the portal for that.
 
 ---
 
@@ -42,7 +69,7 @@ This training takes you on a progressive journey from traditional programming to
 <details>
 <summary><strong>Lab 1: AWS Lambda Functions</strong></summary>
 
-**What you'll build:** A DNA sequence analyzer that counts nucleotides (A, C, G, T)
+**What you'll build:** A DNA sequence analyzer that counts nucleotides (A, C, G, T), deployed as a Lambda function
 
 **Technologies:**
 - ![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?logo=amazon-aws&logoColor=white)
@@ -52,7 +79,7 @@ This training takes you on a progressive journey from traditional programming to
 **Key Learning:**
 - Serverless computing fundamentals
 - Event-driven programming
-- Testing strategies (pytest, IDE, SAM CLI)
+- Testing (pytest, SAM CLI) and deploying with `./deploy.sh`
 - Understanding the `event` object
 
 **Real-world analogy:** Like having a specialist consultant who only works when you call them
@@ -62,69 +89,38 @@ This training takes you on a progressive journey from traditional programming to
 </details>
 
 <details>
-<summary><strong>Lab 2: GCP Cloud Run Service</strong></summary>
+<summary><strong>Lab 2: Containerized Web Service</strong></summary>
 
-**What you'll build:** The same DNA analyzer, but as a web service accessible via HTTP
+**What you'll build:** The same DNA analyzer, as a web service in a container, with a public URL on AWS Lambda
 
 **Technologies:**
-- ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-4285F4?logo=google-cloud&logoColor=white)
 - ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
 - ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-- ![Cloud Run](https://img.shields.io/badge/Cloud%20Run-4285F4?logo=google-cloud&logoColor=white)
+- ![AWS Lambda](https://img.shields.io/badge/AWS-Lambda-FF9900?logo=amazon-aws&logoColor=white)
 
 **Key Learning:**
 - Web services vs functions
 - REST API development with Flask
 - Containerization with Docker
-- Cloud deployment strategies
+- Running a container on AWS Lambda with a public URL
 
-**Real-world analogy:** Like having a 24/7 customer service desk that's always ready to help
+**Real-world analogy:** Like a small shop with several counters, packed in a shipping container that can be set down anywhere
 
-📁 **Location:** [`Day 1/Lab 2 - GCP Cloud Run Service/`](Day%201/Lab%202%20-%20GCP%20Cloud%20Run%20Service/)
-
-</details>
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-<details>
-<summary>Click to expand prerequisites checklist</summary>
-
-#### Required Software
-- [ ] **Python 3.12+** - [Download here](https://python.org/downloads/)
-- [ ] **Git** - [Download here](https://git-scm.com/downloads)
-- [ ] **Code Editor** - [VS Code](https://code.visualstudio.com/) or [PyCharm](https://jetbrains.com/pycharm/)
-
-#### Cloud Accounts (Free tiers available)
-- [ ] **AWS Account** - [Sign up](https://aws.amazon.com/free/)
-- [ ] **Google Cloud Account** - [Sign up](https://cloud.google.com/free)
-
-#### Optional but Recommended
-- [ ] **Docker Desktop** - [Download here](https://docker.com/products/docker-desktop/)
-- [ ] **AWS CLI** - [Installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-- [ ] **Google Cloud CLI** - [Installation guide](https://cloud.google.com/sdk/docs/install)
+📁 **Location:** [`Day 1/Lab 2 - Containerized web service/`](Day%201/Lab%202%20-%20Containerized%20web%20service/)
 
 </details>
 
-### Get Started in 3 Steps
+### Day 2: Data Analysis Notebooks
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/gattil/Cloud-Computing-Training-Labs.git
-cd Cloud-Computing-Training-Labs
+On Day 2 you work in **Google Colab** notebooks, with your own Google account. Click a link to open the notebook in Colab. Each lab has a **Guided** notebook (step by step) and an **Open-Ended** notebook (more freedom).
 
-# 2. Set up Python environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+| Lab | Guided | Open-Ended |
+|-----|--------|------------|
+| Lab 1 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab1_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab1_OpenEnded_Notebook.ipynb) |
+| Lab 2 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab2_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab2_OpenEnded_Notebook.ipynb) |
+| Lab 3 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab3_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab3_OpenEnded_Notebook.ipynb) |
 
-# 3. Start with Lab 1
-cd "Day 1/Lab 1 - AWS Lambda functions"
-pip install -r requirements.txt
-pytest test_lambda_function.py -v
-```
+📁 **Location:** [`Day 2/`](Day%202/)
 
 ---
 
@@ -132,82 +128,84 @@ pytest test_lambda_function.py -v
 
 ### For Complete Beginners
 
-If you're new to cloud computing, start by reading the Lab 1 README to understand how serverless functions work, then run the local tests to get comfortable with the testing process. Once you grasp how the event object carries data into your function, experiment with different inputs to see how the system responds. After mastering the basics of serverless functions, move on to Lab 2's README to learn about web services and how they differ from functions. Run the Flask application locally on your machine to see how web services handle HTTP requests, then test it using tools like curl or Postman to understand API interactions. When you're comfortable with web services, try containerizing the application with Docker to see how it ensures consistent deployment environments. Finally, deploy your containerized service to Google Cloud Run to experience the full cloud-native development cycle.
+Start with the Lab 1 README. It explains how serverless functions work. Run the tests in CloudShell. Change the input in `event.json` and see how the result changes. Then deploy your function with `./deploy.sh` and call it in the cloud.
+
+Next, read the Lab 2 README. It explains web services and how they differ from functions. Run the Flask app in CloudShell and test it with curl. Then deploy it with `./deploy.sh` and call your public URL. Change the code, deploy again, and see your change live.
 
 ### For Experienced Developers
 
-If you already have programming experience, you can take a faster approach by comparing the architectural differences between AWS Lambda and Google Cloud Run to understand when each approach is most suitable. Analyze the code differences between the two implementations to see how the same functionality is expressed in different cloud paradigms. Test both approaches hands-on to get practical experience with serverless functions and containerized services. Deploy both solutions to their respective cloud platforms to understand real-world deployment processes, then explore monitoring and scaling options to see how these platforms handle production workloads.
+Compare the two labs: the same logic as a Lambda handler (Lab 1) and as a Flask app in a container (Lab 2), both on Lambda. Read the `template.yaml` and `deploy.sh` in each folder to see how they are deployed. Look at the Lambda Web Adapter line in the Lab 2 Dockerfile. Then explore the AWS console: logs, metrics and permissions of your functions.
 
 ---
 
 ## 🔍 Key Differences Explained
 
-### Lambda vs Cloud Run: When to Use What?
+### Function vs Containerized Service: When to Use What?
+
+Both labs run on AWS Lambda. The difference is what you hand over: a function, or a whole web app in a container.
 
 <table>
 <tr>
 <th>Scenario</th>
-<th>🔧 AWS Lambda</th>
-<th>🌐 Cloud Run</th>
+<th>🔧 Function (Lab 1)</th>
+<th>🌐 Containerized service (Lab 2)</th>
 <th>💡 Recommendation</th>
 </tr>
 <tr>
 <td><strong>Simple data processing</strong></td>
 <td>✅ Perfect fit</td>
-<td>⚠️ Overkill</td>
-<td>Use Lambda</td>
+<td>⚠️ More setup than needed</td>
+<td>Use a function</td>
 </tr>
 <tr>
 <td><strong>Web API with multiple endpoints</strong></td>
-<td>⚠️ Multiple functions needed</td>
-<td>✅ Single service</td>
-<td>Use Cloud Run</td>
+<td>⚠️ One handler, or several functions</td>
+<td>✅ One app with many routes</td>
+<td>Use a containerized service</td>
 </tr>
 <tr>
 <td><strong>Event-driven processing</strong></td>
 <td>✅ Native integration</td>
-<td>⚠️ Requires setup</td>
-<td>Use Lambda</td>
+<td>⚠️ Needs an HTTP request</td>
+<td>Use a function</td>
 </tr>
 <tr>
 <td><strong>Existing web application</strong></td>
-<td>❌ Requires refactoring</td>
+<td>❌ Requires rewriting</td>
 <td>✅ Containerize and deploy</td>
-<td>Use Cloud Run</td>
+<td>Use a containerized service</td>
 </tr>
 <tr>
-<td><strong>Long-running processes</strong></td>
-<td>❌ 15-minute limit</td>
-<td>✅ Up to 60 minutes</td>
-<td>Use Cloud Run</td>
+<td><strong>Move to another cloud later</strong></td>
+<td>⚠️ Code written for Lambda</td>
+<td>✅ Same image runs anywhere Docker runs</td>
+<td>Use a containerized service</td>
 </tr>
 </table>
+
+The same container could also run on **Google Cloud Run** or **Amazon ECS**. ECS is the choice for services that must always be on, or jobs longer than Lambda's 15-minute limit.
 
 ---
 
 ## 🛠️ Testing Strategies
 
-Each lab provides multiple testing approaches designed to match your experience level and comfort with different tools. Beginners can start with local testing by running Python directly on their machine, use pytest for automated unit testing, and leverage IDE integration for visual debugging with breakpoints and step-through execution. 
-
-Intermediate users can advance to container testing with Docker to simulate production environments locally, learn API testing using command-line tools like curl or graphical tools like Postman, and explore local cloud simulation with AWS SAM CLI to test Lambda functions without deploying to the cloud.
-
-Advanced practitioners can deploy directly to cloud platforms like AWS and Google Cloud Platform to test in real production environments, implement comprehensive integration testing with actual cloud services, and set up performance monitoring and optimization to understand how applications behave under load.
+Each lab offers several ways to test, from simple to realistic. Start with local tests in CloudShell: run Python directly, or run the automated tests with pytest. Next, test closer to the real thing: run the container with Docker, call the web service with curl, or simulate Lambda with `sam local invoke`. Finally, deploy to AWS with `./deploy.sh` and call your function or your public URL in the cloud. The AWS console shows the logs and metrics of every run.
 
 ---
 
 ## 📖 Documentation Features
 
-Our documentation is specifically designed for learning rather than just serving as a reference manual. We use visual learning techniques including ASCII diagrams to help you understand system architecture, step-by-step process flows to visualize how data moves through applications, and detailed code examples with thorough explanations of what each part does and why.
+Our documentation is made for learning, not just as a reference. We use diagrams to show how the parts fit together, step-by-step flows to show how data moves, and code examples that explain what each part does and why.
 
-We provide deep explanations using real-world analogies to make complex cloud concepts more relatable and easier to understand. Every piece of code is broken down step-by-step so you can follow the logic, and we highlight common pitfalls that beginners often encounter along with practical advice on how to avoid them.
+We use real-world analogies to make cloud ideas easier to grasp. Every piece of code is explained step by step, and we point out common mistakes and how to avoid them.
 
-The hands-on approach includes multiple testing methods tailored to different skill levels, practical exercises with clear expected outputs so you know when you're on the right track, and comprehensive troubleshooting guides that help you resolve common issues independently. This approach ensures you're not just copying code, but actually understanding the underlying concepts and building practical skills.
+Each lab has exercises with clear expected outputs, so you know you are on the right track, and a troubleshooting section for common problems.
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions from the community! Here's how you can help:
+We welcome contributions! Here's how you can help:
 
 <details>
 <summary>Ways to Contribute</summary>
@@ -220,17 +218,11 @@ We welcome contributions from the community! Here's how you can help:
 ### 💻 Code
 - Add new labs or exercises
 - Improve existing implementations
-- Add support for other cloud providers
 
 ### 🐛 Issues
 - Report bugs or unclear instructions
 - Suggest improvements
 - Share your learning experience
-
-### 📚 Educational Content
-- Create video tutorials
-- Write blog posts about your experience
-- Share on social media
 
 </details>
 
@@ -247,20 +239,20 @@ We welcome contributions from the community! Here's how you can help:
 ## 🆘 Getting Help
 
 ### Documentation
-- Each lab has comprehensive README files
+- Each lab has a detailed README
 - Code is heavily commented for learning
 - Troubleshooting sections for common issues
+- In class: ask the teacher
 
 ### Community Support
-- [GitHub Issues](https://github.com/your-username/cloud-training-labs/issues) for bugs and questions
-- [Discussions](https://github.com/your-username/cloud-training-labs/discussions) for general help
-- Tag us on social media with `#CloudTrainingLabs`
+- [GitHub Issues](https://github.com/gattil/Cloud-Computing-Training-Labs/issues) for bugs and questions
 
 ### External Resources
 - [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/)
-- [Google Cloud Run Documentation](https://cloud.google.com/run/docs)
+- [AWS CloudShell Documentation](https://docs.aws.amazon.com/cloudshell/)
 - [Flask Documentation](https://flask.palletsprojects.com/)
 - [Docker Documentation](https://docs.docker.com/)
+- [Google Colab](https://colab.research.google.com/)
 
 ---
 
@@ -274,7 +266,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Ready to start your cloud journey? 🚀
 
-[**Begin with Lab 1**](Day%201/Lab%201%20-%20AWS%20Lambda%20functions/) | [**Jump to Lab 2**](Day%201/Lab%202%20-%20GCP%20Cloud%20Run%20Service/) | [**View All Labs**](#-lab-structure)
+[**Begin with Lab 1**](Day%201/Lab%201%20-%20AWS%20Lambda%20functions/) | [**Jump to Lab 2**](Day%201/Lab%202%20-%20Containerized%20web%20service/) | [**Day 2 notebooks**](#day-2-data-analysis-notebooks) | [**View All Labs**](#-lab-structure)
 
 ---
 

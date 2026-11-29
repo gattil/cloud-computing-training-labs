@@ -1,0 +1,43 @@
+# AWS SAM template for the containerized web service.
+# Compare it with Lab 1: there we gave AWS a Python file, here we give it a
+# container image, and we ask for a public URL in front of it.
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  # Your personal prefix (for example s07). deploy.sh fills it in.
+  SeatPrefix:
+    Type: String
+  # The container image that deploy.sh just built and pushed.
+  ImageUri:
+    Type: String
+
+Resources:
+  FastaService:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${SeatPrefix}-fasta-service"
+      # PackageType Image = run a container instead of a zip of code
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
+      MemorySize: 512
+      Timeout: 30
+      # A function URL is a public https address for the service.
+      # AuthType NONE means anyone with the URL can call it.
+      FunctionUrlConfig:
+        AuthType: NONE
+
+  # Public function URLs need this second permission as well.
+  FastaServiceUrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref FastaService
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  ServiceUrl:
+    Description: Public URL of your service
+    Value: !GetAtt FastaServiceUrl.FunctionUrl

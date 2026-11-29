@@ -22,6 +22,7 @@ def validate():
     # Count the total length and individual nucleotides
     result = {
         'sequence_length': len(sequence),
+        'sequence': sequence,
         'nucleotide_counts': {
             'A': sequence.count('A'),  # Count adenine
             'C': sequence.count('C'),  # Count cytosine

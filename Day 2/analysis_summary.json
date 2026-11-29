@@ -1,0 +1,8 @@
+{
+  "analysis_date": "2025-11-30T22:40:20.268064",
+  "gene": "TP53",
+  "total_variants": 3,
+  "papers_found": 3,
+  "interpretation_generated": true,
+  "model_used": "distilgpt2"
+}
