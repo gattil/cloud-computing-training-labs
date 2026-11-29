@@ -193,49 +193,6 @@ Each lab offers several ways to test, from simple to realistic. Start with local
 
 ---
 
-## 📖 Documentation Features
-
-Our documentation is made for learning, not just as a reference. We use diagrams to show how the parts fit together, step-by-step flows to show how data moves, and code examples that explain what each part does and why.
-
-We use real-world analogies to make cloud ideas easier to grasp. Every piece of code is explained step by step, and we point out common mistakes and how to avoid them.
-
-Each lab has exercises with clear expected outputs, so you know you are on the right track, and a troubleshooting section for common problems.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-<details>
-<summary>Ways to Contribute</summary>
-
-### 📝 Documentation
-- Fix typos or unclear explanations
-- Add more real-world examples
-- Translate to other languages
-
-### 💻 Code
-- Add new labs or exercises
-- Improve existing implementations
-
-### 🐛 Issues
-- Report bugs or unclear instructions
-- Suggest improvements
-- Share your learning experience
-
-</details>
-
-### Contribution Guidelines
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-improvement`)
-3. **Commit** your changes (`git commit -m 'Add amazing improvement'`)
-4. **Push** to the branch (`git push origin feature/amazing-improvement`)
-5. **Open** a Pull Request
-
----
-
 ## 🆘 Getting Help
 
 ### Documentation
@@ -244,8 +201,8 @@ We welcome contributions! Here's how you can help:
 - Troubleshooting sections for common issues
 - In class: ask the teacher
 
-### Community Support
-- [GitHub Issues](https://github.com/gattil/Cloud-Computing-Training-Labs/issues) for bugs and questions
+### Found a problem?
+- Open a [GitHub issue](https://github.com/gattil/Cloud-Computing-Training-Labs/issues)
 
 ### External Resources
 - [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/)
@@ -259,17 +216,3 @@ We welcome contributions! Here's how you can help:
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-### Ready to start your cloud journey? 🚀
-
-[**Begin with Lab 1**](Day%201/Lab%201%20-%20AWS%20Lambda%20functions/) | [**Jump to Lab 2**](Day%201/Lab%202%20-%20Containerized%20web%20service/) | [**Day 2 notebooks**](#day-2-data-analysis-notebooks) | [**View All Labs**](#-lab-structure)
-
----
-
-**⭐ If this helped you, please star the repository to help others find it!**
-
-</div>

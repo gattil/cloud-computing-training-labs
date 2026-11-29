@@ -57,3 +57,5 @@ htmlcov/
 
 
 material/
+# Old local bundles
+day1.zip
