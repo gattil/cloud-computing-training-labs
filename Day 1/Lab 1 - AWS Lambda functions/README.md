@@ -28,7 +28,7 @@ You do not install anything on your laptop. Everything runs in your browser.
 2. Click **Open AWS workspace**. This opens **AWS CloudShell**: a terminal in your browser. You are already signed in to AWS. Python, git, Docker, the AWS CLI and the SAM CLI are already installed.
 3. If you have not done it yet, get the code:
    ```bash
-   git clone https://github.com/gattil/Cloud-Computing-Training-Labs.git && cd Cloud-Computing-Training-Labs/"Day 1"
+   git clone https://github.com/gattil/cloud-computing-training-labs.git && cd cloud-computing-training-labs/"Day 1"
    ```
 4. Go into this lab's folder:
    ```bash

@@ -2,7 +2,7 @@
 
 > **A beginner-friendly journey from traditional programming to cloud-native development**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/gattil/Cloud-Computing-Training-Labs)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/gattil/cloud-computing-training-labs)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://python.org)
 [![AWS](https://img.shields.io/badge/AWS-Lambda-orange?logo=amazon-aws)](https://aws.amazon.com/lambda/)
@@ -43,7 +43,7 @@ You do not install anything. You do not need your own AWS account.
 2. Click **Open AWS workspace**. This opens **AWS CloudShell**: a terminal in your browser, already signed in to AWS, in region eu-west-1. Python, git, Docker, the AWS CLI and the SAM CLI are already installed.
 3. In CloudShell, get the code:
    ```bash
-   git clone https://github.com/gattil/Cloud-Computing-Training-Labs.git && cd Cloud-Computing-Training-Labs/"Day 1"
+   git clone https://github.com/gattil/cloud-computing-training-labs.git && cd cloud-computing-training-labs/"Day 1"
    ```
 4. Start with Lab 1:
    ```bash
@@ -116,9 +116,9 @@ On Day 2 you work in **Google Colab** notebooks, with your own Google account. C
 
 | Lab | Guided | Open-Ended |
 |-----|--------|------------|
-| Lab 1 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab1_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab1_OpenEnded_Notebook.ipynb) |
-| Lab 2 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab2_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab2_OpenEnded_Notebook.ipynb) |
-| Lab 3 | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab3_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/Cloud-Computing-Training-Labs/blob/main/Day%202/Lab3_OpenEnded_Notebook.ipynb) |
+| Lab 1 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab1_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab1_OpenEnded_Notebook.ipynb) |
+| Lab 2 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab2_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab2_OpenEnded_Notebook.ipynb) |
+| Lab 3 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab3_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab3_OpenEnded_Notebook.ipynb) |
 
 📁 **Location:** [`Day 2/`](Day%202/)
 
@@ -202,7 +202,7 @@ Each lab offers several ways to test, from simple to realistic. Start with local
 - In class: ask the teacher
 
 ### Found a problem?
-- Open a [GitHub issue](https://github.com/gattil/Cloud-Computing-Training-Labs/issues)
+- Open a [GitHub issue](https://github.com/gattil/cloud-computing-training-labs/issues)
 
 ### External Resources
 - [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/)
