@@ -1,0 +1,5 @@
+# Python libraries for your function, one per line with a version (name==1.2.3).
+# boto3 (the AWS library) is already in the base image.
+numpy==2.1.3
+Pillow==11.0.0
+scipy==1.14.1

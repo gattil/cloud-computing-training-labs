@@ -1,0 +1,4 @@
+sampleId,assay,value,unit
+S3,dna_concentration,118.0,ng/ul
+S3,purity_260_280,1.91,ratio
+S3,rin,9.4,score

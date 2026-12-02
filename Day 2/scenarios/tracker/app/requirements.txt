@@ -1,0 +1,2 @@
+# Extra Python libraries for your function, one per line with a version (name==1.2.3).
+# boto3 (the AWS library) is already in the base image.

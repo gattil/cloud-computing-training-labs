@@ -110,17 +110,13 @@ The local parts also work on your laptop with Python 3.12: the pytest tests in L
 
 </details>
 
-### Day 2: Data Analysis Notebooks
+### Day 2: A Cloud Pipeline as a Team Project
 
-On Day 2 you work in **Google Colab** notebooks, with your own Google account. Click a link to open the notebook in Colab. Each lab has a **Guided** notebook (step by step) and an **Open-Ended** notebook (more freedom).
+On Day 2 your team (up to 3 people, one shared AWS seat) builds a small pipeline in the cloud and pitches it: files in storage (S3), a container function that analyses them (Lambda), a results table (DynamoDB) and a workflow that chains the steps (Step Functions). Pick a scenario: sequencing QC, microscopy images or a lab sample tracker. Four milestones, each with a decision card, hints and a `./check.sh` command, then stretch goals and a pitch.
 
-| Lab | Guided | Open-Ended |
-|-----|--------|------------|
-| Lab 1 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab1_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab1_OpenEnded_Notebook.ipynb) |
-| Lab 2 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab2_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab2_OpenEnded_Notebook.ipynb) |
-| Lab 3 | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab3_Guided_Notebook.ipynb) | [Open in Colab](https://colab.research.google.com/github/gattil/cloud-computing-training-labs/blob/main/Day%202/Lab3_OpenEnded_Notebook.ipynb) |
+📁 **Start here:** [`Day 2/README.md`](Day%202/README.md)
 
-📁 **Location:** [`Day 2/`](Day%202/)
+The Google Colab notebooks from earlier courses are archived in [`Day 2/archive/colab/`](Day%202/archive/colab/).
 
 ---
 
@@ -209,7 +205,7 @@ Each lab offers several ways to test, from simple to realistic. Start with local
 - [AWS CloudShell Documentation](https://docs.aws.amazon.com/cloudshell/)
 - [Flask Documentation](https://flask.palletsprojects.com/)
 - [Docker Documentation](https://docs.docker.com/)
-- [Google Colab](https://colab.research.google.com/)
+- [AWS Step Functions Documentation](https://docs.aws.amazon.com/step-functions/)
 
 ---
 

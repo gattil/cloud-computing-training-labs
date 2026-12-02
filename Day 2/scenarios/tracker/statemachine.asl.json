@@ -1,0 +1,11 @@
+{
+  "Comment": "Milestone 4: call your function for each file; the function saves the result itself (write_result)",
+  "StartAt": "Start",
+  "States": {
+    "Start": {
+      "Type": "Pass",
+      "Comment": "Placeholder that does nothing. Replace it with your own states.",
+      "End": true
+    }
+  }
+}

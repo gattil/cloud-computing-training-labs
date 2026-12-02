@@ -16,4 +16,7 @@ out=$(seat_from_arn "arn:aws:sts::210987654321:assumed-role/AWSReservedSSO_Admin
 seat_from_arn "arn:aws:iam::123456789012:user/example-user" >/dev/null 2>&1 \
   && fail "iam user accepted"
 
+ACCOUNT=123456789012 LAB_REGION=eu-west-1 source ./seat.sh --no-detect
+[ "$DATA_BUCKET" = "fhnw-labs-data-123456789012-eu-west-1" ] || fail "DATA_BUCKET is '$DATA_BUCKET'"
+
 echo ok

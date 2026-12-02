@@ -1,0 +1,66 @@
+# AWS SAM template for the team project. ./deploy.sh fills in the parameters.
+# It creates three things, all named after your seat (for example s07):
+#   s07-day2-process   the function that analyses one file (your container)
+#   s07-day2-results   the table where results are kept
+#   s07-day2-pipeline  the workflow that chains the steps (statemachine.asl.json)
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  # Your personal prefix (for example s07).
+  SeatPrefix:
+    Type: String
+  # The container image that deploy.sh just built and pushed.
+  ImageUri:
+    Type: String
+  # The shared bucket that holds your files under <seat>/.
+  DataBucket:
+    Type: String
+
+Resources:
+  ProcessFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${SeatPrefix}-day2-process"
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
+      MemorySize: 512
+      Timeout: 60
+      # handler.py reads these with os.environ["..."]
+      Environment:
+        Variables:
+          DATA_BUCKET: !Ref DataBucket
+          TABLE: !Ref ResultsTable
+
+  ResultsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${SeatPrefix}-day2-results"
+      BillingMode: PAY_PER_REQUEST
+      # Every item needs a "sampleId" (text); it is the item's unique key.
+      AttributeDefinitions:
+        - AttributeName: sampleId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sampleId
+          KeyType: HASH
+
+  Pipeline:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Sub "${SeatPrefix}-day2-pipeline"
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-states-exec"
+      DefinitionUri: statemachine.asl.json
+      # In statemachine.asl.json, write "${ProcessFunctionArn}" where you need your
+      # function; AWS fills in the real name.
+      DefinitionSubstitutions:
+        ProcessFunctionArn: !GetAtt ProcessFunction.Arn
+
+Outputs:
+  FunctionName:
+    Value: !Ref ProcessFunction
+  TableName:
+    Value: !Ref ResultsTable
+  StateMachineArn:
+    Value: !Ref Pipeline

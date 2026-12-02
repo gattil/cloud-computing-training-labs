@@ -17,9 +17,11 @@ seat_from_arn() {
 if [ "${1:-}" != "--no-detect" ]; then
   _arn=$(aws sts get-caller-identity --query Arn --output text) || exit 1
   SEAT=$(seat_from_arn "$_arn") || exit 1
+  SESSION=${_arn##*/}
   ACCOUNT=$(aws sts get-caller-identity --query Account --output text) || exit 1
   LAB_REGION=eu-west-1
-  SAM_BUCKET="fhnw-labs-sam-$ACCOUNT-$LAB_REGION"
-  export SEAT ACCOUNT LAB_REGION SAM_BUCKET
   echo "Signed in as seat $SEAT, deploying to $LAB_REGION"
 fi
+SAM_BUCKET="fhnw-labs-sam-$ACCOUNT-$LAB_REGION"
+DATA_BUCKET="fhnw-labs-data-$ACCOUNT-$LAB_REGION"
+export SEAT SESSION ACCOUNT LAB_REGION SAM_BUCKET DATA_BUCKET
