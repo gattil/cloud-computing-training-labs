@@ -209,8 +209,8 @@ mark.bad { background: var(--bad-soft); color: var(--bad); font-weight: 700; bor
 
 .records-title { font-size: 0.8rem; color: var(--muted); font-weight: 600; padding-top: 0.5rem; border-top: 1px solid var(--border); }
 .records { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; max-height: 40vh; overflow: auto; }
-.record { padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-left: 3px solid var(--ok); border-radius: 6px; }
-.record.bad { border-left-color: var(--bad); }
+.record { padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; }
+.record.bad { background: var(--bad-soft); border-color: transparent; }
 .record-top { display: flex; justify-content: space-between; gap: 0.5rem; }
 .record-name { flex: 1; min-width: 0; font: 500 0.82rem/1.4 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .record-badge { flex-shrink: 0; font-size: 0.72rem; font-weight: 650; color: var(--ok); }
