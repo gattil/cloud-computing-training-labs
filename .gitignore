@@ -60,3 +60,7 @@ material/
 # Old local bundles
 day1.zip
 !Day 2/lib/
+
+# Node
+node_modules/
+.impeccable/

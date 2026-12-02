@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FASTA Check</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M8.5 7h7M8.5 17h7M10 12h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>FASTA Check</span>
+    </div>
+    <p class="topbar-note">Files are read in your browser. Each sequence is checked by the Lab&nbsp;1 Lambda function.</p>
+  </header>
+
+  <main>
+    <label class="dropzone" id="dropzone">
+      <input id="files" type="file" multiple accept=".fa,.fasta,.fna,.ffn,.faa,.seq,.txt,text/plain">
+      <span class="dropzone-title">Drop FASTA files here, or <u>choose files</u></span>
+      <span class="dropzone-hint">.fa, .fasta, .fna, .txt · up to 1&nbsp;MB each · several at once</span>
+    </label>
+
+    <section id="workspace" class="workspace" hidden>
+      <nav class="files" aria-label="Uploaded files">
+        <div class="files-head">
+          <h2>Files</h2>
+          <span id="summary" class="summary" aria-live="polite"></span>
+        </div>
+        <ul id="file-list" role="list"></ul>
+      </nav>
+
+      <article class="viewer" aria-labelledby="viewer-title">
+        <div class="viewer-head">
+          <h2 id="viewer-title"></h2>
+          <span id="viewer-meta" class="meta"></span>
+        </div>
+        <pre id="content" class="content" tabindex="0"></pre>
+        <p id="truncated" class="meta truncated" hidden></p>
+      </article>
+
+      <aside class="report" aria-labelledby="report-title" aria-live="polite">
+        <h2 id="report-title" class="visually-hidden">Validation</h2>
+        <div id="report"></div>
+      </aside>
+    </section>
+  </main>
+
+  <template id="file-item">
+    <li><button type="button" class="file">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="file-name"></span>
+      <span class="file-state"></span>
+    </button></li>
+  </template>
+</body>
+</html>

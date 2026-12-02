@@ -1,0 +1,6 @@
+>sample_A
+ACGTACGTTAGCCTAGGCTA
+>sample_B contaminated read
+ACGTNNNNACGTRYACGT-ACGT
+>sample_C
+GGCCAATTGGCCAATT
