@@ -1,0 +1,36 @@
+# AWS SAM template for the Lab 3 web page.
+# A Web Function runs an ordinary web server (index.js) and Lambda gives it a URL.
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+# SeatPrefix is your personal prefix (for example s07). deploy.sh fills it in.
+Parameters:
+  SeatPrefix:
+    Type: String
+    Default: local
+
+Resources:
+  FastaCheck:
+    Type: AWS::Serverless::WebFunction
+    Properties:
+      FunctionName: !Sub "${SeatPrefix}-fasta-check"
+      Runtime: nodejs26.x
+      # '.' means this folder, with node_modules. deploy.sh runs npm ci first.
+      CodeUri: .
+      # The role created for you in advance: it may write logs and call your own functions.
+      ExecutionRoleArn: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
+      # The page is public: anyone with the address can open it (see "Who can open the page?").
+      AuthType: ApplicationManaged
+      EnvironmentVariables:
+        VALIDATOR_FUNCTION: !Sub "${SeatPrefix}-fasta-validator"
+        VALIDATOR_REGION: !Ref AWS::Region
+        NODE_ENV: production
+      # At most 2 copies and 100 requests per second, so a flood of requests stays cheap.
+      ScalingConfig:
+        MaxEnvironments: 2
+      ThrottleConfig:
+        RateLimit: 100
+
+Outputs:
+  PageUrl:
+    Value: !Sub "https://${FastaCheckEndpoint.DomainName}"

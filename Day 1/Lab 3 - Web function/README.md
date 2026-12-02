@@ -1,4 +1,4 @@
-# FASTA Check: a Web Page for Your Lab 1 Function
+# Lab 3: a Web Page for Your Lab 1 Function
 
 ## What is this?
 
@@ -9,9 +9,9 @@ The page does not check the DNA itself. It sends every sequence to the **Lab 1 f
 **Key difference from Lab 1 and Lab 2:**
 - **Lab 1:** a Lambda function. AWS calls your `lambda_handler` with an event. You return a value.
 - **Lab 2:** a web service in a container. The **Lambda Web Adapter** turns Lambda's events into HTTP requests for Flask.
-- **This demo:** a **Web Function**. Lambda runs an ordinary web server and gives it a URL. No handler, no adapter.
+- **Lab 3:** a **Web Function**. Lambda runs an ordinary web server and gives it a URL. No handler, no adapter.
 
-> **In class, the teacher deploys this demo** and you watch. Course seats cannot create Web Functions. You can run it on your side in CloudShell (Methods 1 and 2), and deploy it later on your own AWS account (Method 3).
+> Lab 3 builds on Lab 1: the page calls the function you deployed there.
 
 ## What does it do?
 
@@ -33,7 +33,7 @@ Result:  Failed. 1 of 3 sequences failed.
 
 ## Before you start: open your workspace
 
-> **Deploy Lab 1 first.** This demo calls your Lab 1 function, so it must exist in AWS before you start. Lab services are deleted every evening: if you deployed Lab 1 on an earlier day, go to the Lab 1 folder and run `./deploy.sh` again today.
+> **Deploy Lab 1 first.** This lab calls your Lab 1 function, so it must exist in AWS before you start. Lab services are deleted every evening: if you deployed Lab 1 on an earlier day, go to the Lab 1 folder and run `./deploy.sh` again today.
 
 1. Open the **course portal** and click **Open AWS workspace**. This opens **AWS CloudShell**. The AWS CLI is already installed.
 2. Check the Node.js version. The app uses **Node.js 26**, the version AWS Lambda runs it on:
@@ -45,9 +45,9 @@ Result:  Failed. 1 of 3 sequences failed.
    ```bash
    git clone https://github.com/gattil/cloud-computing-training-labs.git && cd cloud-computing-training-labs
    ```
-4. Go into this demo's folder (from the `cloud-computing-training-labs` folder):
+4. Go into the Lab 3 folder (from the `cloud-computing-training-labs` folder):
    ```bash
-   cd "Day 2/demo-web-function"
+   cd "Day 1/Lab 3 - Web function"
    ```
 
 ---
@@ -71,7 +71,7 @@ sequenceDiagram
 
 **Two kinds of Lambda working together:**
 
-| | Event Function (Lab 1) | Web Function (this demo) |
+| | Event Function (Lab 1) | Web Function (Lab 3) |
 |---|---|---|
 | **You write** | a `lambda_handler(event, context)` | an ordinary web server |
 | **Called by** | AWS: an invoke, a file upload, a workflow | a browser, over HTTPS |
@@ -99,6 +99,8 @@ ACGTNNRY   length 8, A+C+G+T = 4   ->  Failed: 4 characters are not A, C, G or T
 | `public/` | The page: `index.html`, `styles.css`, and `main.js` (runs in the browser) |
 | `samples/` | Four test files: clean, with bad letters, with a Latin-1 header, and not DNA at all |
 | `test/` | Automatic tests. They do not need AWS. |
+| `template.yaml` | What AWS creates: the Web Function, its role and its limits |
+| `deploy.sh` | Uploads the code and creates the stack `sNN-lab3` |
 
 ### `index.js`: start the server
 
@@ -214,100 +216,53 @@ Go back to the first tab and press `Ctrl+C`.
 
 ---
 
-### Method 3: Deploy to AWS (your own AWS account)
+### Method 3: Deploy to AWS
 
 **What this does:** Puts the web page on AWS as a Web Function, with a public HTTPS address, and connects it to your Lab 1 function.
 
-> Course seats cannot run this method: they may only create the resources of the labs. Use your own AWS account after the course, and delete everything at the end (Step 6).
-
-You need:
-- The AWS CLI, recent enough to know Web Functions. Check with `aws lambda-web help`. If it says `invalid choice: 'lambda-web'`, [update the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
-- Your Lab 1 function, **already deployed** in `eu-west-1` in the same account (follow Lab 1 first if it is not). Write its name into a variable:
-  ```bash
-  VALIDATOR=s07-fasta-validator     # use the name of YOUR Lab 1 function
-  aws lambda get-function --function-name "$VALIDATOR" --region eu-west-1 --query Configuration.State
-  ```
-  **Expected:** `"Active"`
-
 #### Step 1: Deploy
 ```bash
-npm ci --omit=dev
-aws lambda-web deploy --name fasta-check-demo --code . --create \
-  --auth-type ApplicationManaged \
-  --env VALIDATOR_FUNCTION="$VALIDATOR" --env VALIDATOR_REGION=eu-west-1 --env NODE_ENV=production \
-  --max-environments 2 --rate-limit 100 \
-  --region eu-west-1 --output json | tee deploy.json
+./deploy.sh
 ```
 
 **What this does:**
-- `npm ci --omit=dev` installs only what the app needs to run.
-- `aws lambda-web deploy` zips this folder, uploads it and creates the Web Function `fasta-check-demo`, with a role (its identity) and a public address.
-- `--auth-type ApplicationManaged`: anyone with the address can open the page (see "Who can open the page?" below).
-- `--env ...`: tells the app which Lab 1 function to call.
-- `--max-environments 2 --rate-limit 100`: at most 2 copies and 100 requests per second. This keeps the cost small if someone floods the address.
-- `| tee deploy.json` shows the result and saves it, for the next steps.
+- Checks that your Lab 1 function (`sNN-fasta-validator`) exists. The page cannot work without it.
+- `npm ci --omit=dev` installs only what the app needs to run. It is uploaded together with your code.
+- `sam deploy` uploads this folder and asks CloudFormation to create stack `sNN-lab3`: the Web Function `sNN-fasta-check`, its first **revision** (one version of the code and settings) and its public address.
+- `template.yaml` sets everything else: Node.js 26, the role prepared for your seat, the name of your Lab 1 function, at most 2 copies (`MaxEnvironments`) and 100 requests per second (`RateLimit`), so a flood of requests stays cheap.
 
-**What you should see:** JSON that contains `endpointUrl` (your web address, without `https://`) and `roleArn` (ending in `role/awscli-lambdaweb-fasta-check-demo`).
+**What you should see (the end):**
+```
+Deployed. Open your page in the browser:
 
-#### Step 2: Check the Node.js version
-```bash
-aws lambda-web list-web-function-revisions --function-name fasta-check-demo --region eu-west-1 | grep runtime
+  https://....on.aws
 ```
 
-**Expected:** `"runtime": "nodejs26.x"`
+The first deploy takes one or two minutes.
 
-If you see another version, create a new **revision** (a new version of the code and settings) on Node.js 26:
+#### Step 2: Open the page
+Open the address in a browser and drop the four files from `samples/`. You see **Passed** and **Failed**, as on your laptop, but now every sequence was checked by your Lab 1 function.
+
+Why may the page call Lab 1? The role it runs as (`sNN-lambda-exec`, made for your seat in advance) may write logs and call the functions of your own seat, and nothing else. AWS gives every identity only the permissions it needs (**least privilege**).
+
+#### Step 3: See Lab 1 at work
 ```bash
-aws lambda-web create-web-function-revision --function-name fasta-check-demo --region eu-west-1 \
-  --build-config "{\"codeConfig\":{\"s3Object\":{\"bucket\":\"$(jq -r .bucketName deploy.json)\",\"key\":\"$(jq -r .objectKey deploy.json)\"}},\"runtimeConfig\":{\"runtime\":\"nodejs26.x\"}}" \
-  --service-config "{\"executionRoleArn\":\"$(jq -r .roleArn deploy.json)\",\"environmentVariables\":{\"VALIDATOR_FUNCTION\":\"$VALIDATOR\",\"VALIDATOR_REGION\":\"eu-west-1\",\"NODE_ENV\":\"production\"}}"
-```
-
-The address always serves the newest revision.
-
-#### Step 3: Open the page
-Open `https://` followed by your `endpointUrl` in a browser, and drop the sample files.
-
-Every file says **Not checked: The validator function did not answer**. That is expected. The web function's role may only write logs. It is **not allowed** to call your Lab 1 function yet. AWS gives every identity only the permissions you hand it (**least privilege**).
-
-#### Step 4: Allow it to call Lab 1
-```bash
-ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
-aws iam put-role-policy --role-name awscli-lambdaweb-fasta-check-demo \
-  --policy-name invoke-lab1-validator \
-  --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:eu-west-1:$ACCOUNT:function:$VALIDATOR\"}]}"
-```
-
-**What this does:** Adds one permission to the role: call (`lambda:InvokeFunction`) exactly one function, your Lab 1 function. Nothing else.
-
-Wait a few seconds, then drop the files again. Now you see **Passed** and **Failed**.
-
-#### Step 5: See Lab 1 at work
-```bash
-aws logs tail "/aws/lambda/$VALIDATOR" --since 5m --region eu-west-1
+source ../seat.sh
+aws logs tail "/aws/lambda/$SEAT-fasta-validator" --since 5m --region eu-west-1
 ```
 
 **What you should see:** one `START ... END ... REPORT` block per sequence. Your Day 1 function did the checking.
 
-#### Step 6: Clean up
-```bash
-aws lambda-web delete-web-function --function-name fasta-check-demo --region eu-west-1
-aws iam delete-role-policy --role-name awscli-lambdaweb-fasta-check-demo --policy-name invoke-lab1-validator
-aws iam list-attached-role-policies --role-name awscli-lambdaweb-fasta-check-demo
-```
-For each policy the last command lists, run `aws iam detach-role-policy --role-name awscli-lambdaweb-fasta-check-demo --policy-arn <its PolicyArn>`. Then:
-```bash
-aws iam delete-role --role-name awscli-lambdaweb-fasta-check-demo
-aws s3 rm "s3://$(jq -r .bucketName deploy.json)/$(jq -r .objectKey deploy.json)"
-```
+#### Step 4: Look at it in the console
+In the portal, click **Open AWS console**, then go to **Lambda** in region **Europe (Ireland)**. Find `sNN-fasta-check` under **Web functions**: its revisions, its endpoint, and the **Monitor** tab.
 
-`deploy` also created a bucket for code uploads (`awscli-lambdaweb-<account>-eu-west-1-an`). Later deploys reuse it. Once empty it costs nothing. Delete it with `aws s3 rb` if you do not need it any more.
+Everything you deployed is deleted at 22:00. To deploy again on another day, deploy Lab 1 first, then run `./deploy.sh` here again.
 
 ---
 
 ## Who Can Open the Page?
 
-A Web Function address has one of two settings (`--auth-type`):
+A Web Function address has one of two settings (`AuthType` in `template.yaml`):
 
 | Setting | Who gets in | Good for |
 |---|---|---|
@@ -316,17 +271,17 @@ A Web Function address has one of two settings (`--auth-type`):
 
 A browser cannot sign requests with AWS credentials. With `IamAuth` the page would not open for anyone. So the app protects itself:
 - Files over 1 MB, and files with more than 100 sequences, are refused.
-- At most 100 requests per second and 2 copies (`--rate-limit`, `--max-environments`).
+- At most 100 requests per second and 2 copies (`RateLimit`, `MaxEnvironments` in `template.yaml`).
 - File content is shown as plain text, never run as HTML. `helmet` adds the usual browser security settings.
-- You delete it when you are done.
+- It is deleted every evening at 22:00.
 
 > **Your address is public.** Anyone who has it can use the page. A real lab tool would add a sign-in, for example with Amazon Cognito.
 
 ---
 
-## Comparing Lab 1, Lab 2 and This Demo
+## Comparing Lab 1, Lab 2 and Lab 3
 
-| Aspect | Lab 1: Function | Lab 2: Container | Demo: Web Function |
+| Aspect | Lab 1: Function | Lab 2: Container | Lab 3: Web Function |
 |--------|-----------------|------------------|--------------------|
 | **What you give AWS** | A Python file | A container image | A folder with a Node.js app |
 | **Input** | Event object | HTTP request | HTTP request |
@@ -345,7 +300,7 @@ A browser cannot sign requests with AWS credentials. With `IamAuth` the page wou
 - You need special tools inside, or a language Web Functions do not support
 - The same image must also run elsewhere
 
-**Use a Web Function (this demo) when:**
+**Use a Web Function (Lab 3) when:**
 - People open a page or an API and wait for the answer
 - The app spends most of its time waiting for other services (here: Lab 1). Waiting is not billed.
 
@@ -364,24 +319,30 @@ A browser cannot sign requests with AWS credentials. With `IamAuth` the page wou
 npm ci
 ```
 
-### Issue 3: `invalid choice: 'lambda-web'`
-**Problem:** Your AWS CLI is older than Web Functions.
-**Solution:** [Update the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+### Issue 3: "Your Lab 1 function ... is not deployed"
+**Problem:** The page needs your Lab 1 function, and seats are cleared every evening.
+**Solution:** Go to the Lab 1 folder, run `./deploy.sh`, then come back and run `./deploy.sh` here again.
 
-### Issue 4: "AccessDenied" when deploying from a course seat
-**Problem:** Course seats may not create Web Functions.
-**Solution:** This is expected. Use Methods 1 and 2 in class, Method 3 on your own account.
+### Issue 4: Every file says "The validator function did not answer"
+**Problem:** Your Lab 1 function is missing or failing.
+**Solution:** Check that it exists and answers:
+```bash
+source ../seat.sh
+aws lambda get-function --function-name "$SEAT-fasta-validator" --region eu-west-1 --query Configuration.State
+```
+**Expected:** `"Active"`. If not, deploy Lab 1 again.
 
-### Issue 5: Every file says "The validator function did not answer"
-**Problem:** The web function may not call Lab 1 yet, or the name in `VALIDATOR` is wrong.
-**Solution:** Run Step 4 of Method 3. Check the name with `aws lambda get-function --function-name "$VALIDATOR" --region eu-west-1`.
-
-### Issue 6: The page shows an error, or does not load at all, after a deploy
+### Issue 5: The page shows an error, or does not load at all, after a deploy
 **Problem:** The app did not start. A deploy says "done" even when the code fails to start.
 **Solution:** Read the web function's logs:
 ```bash
-aws logs tail /aws/lambda/web/fasta-check-demo --since 10m --region eu-west-1
+source ../seat.sh
+aws logs tail "/aws/lambda/web/$SEAT-fasta-check" --since 10m --region eu-west-1
 ```
+
+### Issue 6: `sam deploy` fails with "AccessDenied"
+**Problem:** Every name must start with your seat (`s07-...`). `template.yaml` does that for you, unless you changed `FunctionName`.
+**Solution:** Undo the change, or ask your instructor.
 
 ### Issue 7: My session expired
 **Problem:** In class, sessions last 1 hour.
@@ -391,7 +352,7 @@ aws logs tail /aws/lambda/web/fasta-check-demo --since 10m --region eu-west-1
 
 ## Next Steps
 
-After this demo, you understand:
+After this lab, you understand:
 - ✅ The difference between event functions and web functions
 - ✅ How one Lambda function calls another one
 - ✅ Why text files need the right encoding

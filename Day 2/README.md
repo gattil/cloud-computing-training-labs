@@ -20,7 +20,7 @@ Today your team builds a small pipeline in the cloud and presents it at the end.
 
 | Time | Block |
 |---|---|
-| 0:00-0:20 | Toolbox tour (instructor): S3, Lambda containers, DynamoDB, Step Functions, ECS (demo), a web page for the Lab 1 function ([Web Functions demo](demo-web-function/README.md)). Why the cloud for prototyping: pay per use, visible cost. |
+| 0:00-0:20 | Toolbox tour (instructor): S3, Lambda containers, DynamoDB, Step Functions, ECS (demo), a web page for the Lab 1 function ([Day 1, Lab 3](../Day%201/Lab%203%20-%20Web%20function/README.md)). Why the cloud for prototyping: pay per use, visible cost. |
 | 0:20-0:35 | Teams form, pick a scenario, sketch the pipeline on the [pitch template](pitch-template.md), one service per box |
 | 0:35-2:10 | Milestones 1-4, then a stretch goal. Instructor check-in around 1:15. |
 | 2:10-2:30 | Prepare the pitch from your decision cards |
