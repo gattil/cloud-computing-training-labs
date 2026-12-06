@@ -57,10 +57,10 @@ If you rename, use your new names wherever a command below says `S1`.
 
 | Track | Task | Name |
 |---|---|---|
-| A | Write `analyse()` in `app/handler.py`. **A is the team's deployer** and runs every `./deploy.sh` | |
+| A | Write `analyse()` in `app/handler.py`, then deploy | |
 | B | Design the table: decision card 3 (milestone 3) | |
 | C | Draw the pipeline diagram on the pitch template; decision card 2 (tell A your choice) | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh qc` | |
+| Deploy | **A**, the owner of this milestone, in A's CloudShell: `./deploy.sh qc`. The others tell A their changes. | |
 
 **Deploy early.** The first deploy takes a few minutes and creates the function, the table and the workflow. A runs it now and, while it runs, writes the code in a second tab (**Actions > New tab**, then `cd ~/cloud-computing-training-labs/"Day 2" && source "../Day 1/seat.sh"`):
 ```bash
@@ -68,7 +68,8 @@ If you rename, use your new names wherever a command below says `S1`.
 ```
 The end looks like this:
 ```
-Deployed. What was created:
+Deployed. Your files are now the team copy: teammates run ./sync.sh qc to get them.
+What was created:
 FunctionName    s07-day2-process
 StateMachineArn arn:aws:states:eu-west-1:...:stateMachine:s07-day2-pipeline
 TableName       s07-day2-results
@@ -134,6 +135,8 @@ You see your numbers plus `"sampleId": "S1"`. If you see `errorMessage`, read it
 
 **Goal:** each time the function runs, its result is saved as one item in your table `$SEAT-day2-results`.
 
+**Everyone first:** `./sync.sh qc`. It fetches the files of your team's last deploy into your CloudShell.
+
 **Who does this?**
 
 | Track | Task | Name |
@@ -141,7 +144,7 @@ You see your numbers plus `"sampleId": "S1"`. If you see `errorMessage`, read it
 | A | Call `write_result(...)` in `lambda_handler` (see the `Milestone 3` comment), then deploy | |
 | B | Decision card 3: what is in each item | |
 | C | Find the items in the DynamoDB console | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh qc` | |
+| Deploy | **A**, the owner of this milestone, in A's CloudShell: `./deploy.sh qc`. The others tell A their changes. | |
 
 `write_result(item)` is already in `handler.py`. It saves a dict as one item. Every item needs a `"sampleId"`: it is the table's key, so a second result for `S1` replaces the first.
 
@@ -193,14 +196,16 @@ If you see `is not JSON serializable`, your result holds something that is not a
 
 **Goal:** a workflow processes each file you give it, and when the function fails, the workflow follows the path your team chose.
 
+**Everyone first:** `./sync.sh qc`. It fetches the files of your team's last deploy into your CloudShell.
+
 **Who does this?**
 
 | Track | Task | Name |
 |---|---|---|
-| A | Put the workflow into `statemachine.asl.json`, then deploy | |
-| B | Decision card 4; draft the workflow with the prompt card and send it to A (team chat) | |
+| B | Decision card 4; draft the workflow with the prompt card, put it into `statemachine.asl.json`, then deploy | |
+| A | Help B check the draft against decision card 4. If your choice needs a change in `handler.py`, write it and send it to B (team chat) | |
 | C | Start runs and watch them in the Step Functions console | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh qc` | |
+| Deploy | **B**, the owner of this milestone, in B's CloudShell: `./deploy.sh qc`. The others tell B their changes. | |
 
 The workflow gets one file per run, as `{"key": "s07/input/S1.fastq"}`. It may only call your function: saving is the function's job (milestone 3). In the file, write `"${ProcessFunctionArn}"` where you need your function: AWS fills in the real one.
 
@@ -259,7 +264,7 @@ Watch them: console → **Step Functions** → `s07-day2-pipeline` → click a r
 
 ## Stretch goals (pick any)
 
-Pass `./check.sh chain` first. Goals 1 and 3 can turn it red again, on purpose.
+Pass `./check.sh chain` first. Before each goal everyone runs `./sync.sh qc`; whoever works on the goal deploys. Goals 1 and 3 can turn it red again, on purpose.
 
 ### 1. Fan-out
 

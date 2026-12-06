@@ -65,10 +65,10 @@ If you rename, use your new names wherever a command below says `S1`.
 
 | Track | Task | Name |
 |---|---|---|
-| A | Write `analyse()` in `app/handler.py`. **A is the team's deployer** and runs every `./deploy.sh` | |
+| A | Write `analyse()` in `app/handler.py`, then deploy | |
 | B | Agree on the rules and states (below), then decision card 3 (milestone 3) | |
 | C | Draw the pipeline diagram on the pitch template; decision card 2 (tell A your choice) | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh tracker` | |
+| Deploy | **A**, the owner of this milestone, in A's CloudShell: `./deploy.sh tracker`. The others tell A their changes. | |
 
 **Your rules.** Your team decides which states a sample can have (for example `passed` and `needs_review`) and when a result passes. For example: all three assays present, purity between 1.8 and 2.0, RIN at least 7. Write the rules on your pitch template.
 
@@ -78,7 +78,8 @@ If you rename, use your new names wherever a command below says `S1`.
 ```
 The end looks like this:
 ```
-Deployed. What was created:
+Deployed. Your files are now the team copy: teammates run ./sync.sh tracker to get them.
+What was created:
 FunctionName    s07-day2-process
 StateMachineArn arn:aws:states:eu-west-1:...:stateMachine:s07-day2-pipeline
 TableName       s07-day2-results
@@ -144,6 +145,8 @@ You see your state plus `"sampleId": "S1"`. If you see `errorMessage`, read it: 
 
 **Goal:** each time the function checks a result file, the sample's new state is saved as one item in your table `$SEAT-day2-results`.
 
+**Everyone first:** `./sync.sh tracker`. It fetches the files of your team's last deploy into your CloudShell.
+
 **Who does this?**
 
 | Track | Task | Name |
@@ -151,7 +154,7 @@ You see your state plus `"sampleId": "S1"`. If you see `errorMessage`, read it: 
 | A | Call `write_result(...)` in `lambda_handler` (see the `Milestone 3` comment), then deploy | |
 | B | Decision card 3: what is in each item | |
 | C | Find the items in the DynamoDB console | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh tracker` | |
+| Deploy | **A**, the owner of this milestone, in A's CloudShell: `./deploy.sh tracker`. The others tell A their changes. | |
 
 `write_result(item)` is already in `handler.py`. It saves a dict as one item. Every item needs a `"sampleId"`: it is the table's key, so a new result for `S1` updates (replaces) its state.
 
@@ -203,14 +206,16 @@ If you see `is not JSON serializable`, your result holds something that is not a
 
 **Goal:** a workflow runs "result arrives → validate → update sample" for each result file you give it, and when the check fails, the workflow follows the path your team chose.
 
+**Everyone first:** `./sync.sh tracker`. It fetches the files of your team's last deploy into your CloudShell.
+
 **Who does this?**
 
 | Track | Task | Name |
 |---|---|---|
-| A | Put the workflow into `statemachine.asl.json`, then deploy | |
-| B | Decision card 4; draft the workflow with the prompt card and send it to A (team chat) | |
+| B | Decision card 4; draft the workflow with the prompt card, put it into `statemachine.asl.json`, then deploy | |
+| A | Help B check the draft against decision card 4. If your choice needs a change in `handler.py`, write it and send it to B (team chat) | |
 | C | Start runs and watch them in the Step Functions console | |
-| Deploy | **A only**, in A's CloudShell: `./deploy.sh tracker` | |
+| Deploy | **B**, the owner of this milestone, in B's CloudShell: `./deploy.sh tracker`. The others tell B their changes. | |
 
 The workflow gets one file per run, as `{"key": "s07/input/S1.csv"}`. It may only call your function: saving is the function's job (milestone 3). In the file, write `"${ProcessFunctionArn}"` where you need your function: AWS fills in the real one.
 
@@ -269,7 +274,7 @@ Watch them: console → **Step Functions** → `s07-day2-pipeline` → click a r
 
 ## Stretch goals (pick any)
 
-Pass `./check.sh chain` first. Goals 1 and 3 can turn it red again, on purpose.
+Pass `./check.sh chain` first. Before each goal everyone runs `./sync.sh tracker`; whoever works on the goal deploys. Goals 1 and 3 can turn it red again, on purpose.
 
 ### 1. Fan-out
 

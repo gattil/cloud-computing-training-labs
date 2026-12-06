@@ -64,3 +64,8 @@ day1.zip
 # Node
 node_modules/
 .impeccable/
+
+# Day 2 team copy (sync.sh)
+.team-version
+*.mine
+.team-base/

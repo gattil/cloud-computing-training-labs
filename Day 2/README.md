@@ -67,7 +67,17 @@ Open your scenario's README. It has the milestones, decision cards, prompt cards
 
 Every milestone starts with a **Who does this?** box. Fill in names before you start: some tasks run in parallel (code, table design, diagram).
 
-**One person deploys, everyone else keeps editing.** The person who writes the code (track A in your scenario) is the team's deployer and runs `./deploy.sh` in their own CloudShell, because a deploy uses the files of the person who runs it. Teammates work out their part (memory and timeout, the workflow, the table design) and tell A, who changes the files. Only one deploy can run at a time. If someone else is already deploying, you see:
+**The milestone's owner deploys.** The **Who does this?** box names each milestone's owner: the owner changes the files and runs `./deploy.sh` in their own CloudShell, because a deploy uses the files of the person who runs it. Teammates work out their part (memory and timeout, the workflow, the table design) and tell the owner.
+
+**At the start of every milestone, everyone runs `./sync.sh`** with your scenario, for example `./sync.sh qc`. Every deploy saves its files as your team's copy, and `sync.sh` puts that copy into your CloudShell, so the next owner builds on top of the last deploy instead of undoing it. If you forget, `./deploy.sh` stops before it changes anything:
+
+```
+A teammate deployed after your last sync. Run ./sync.sh qc first, then deploy again.
+```
+
+If you had changed a file since your last sync, `sync.sh` keeps your version next to it (for example `handler.py.mine`) and says so. Copy back what you still need, then delete it.
+
+Only one deploy can run at a time. If someone else is already deploying, you see:
 
 ```
 course-s07-3f9a1c2b has been deploying for 2 min. Wait, or run again with FORCE=1 if that was more than 15 min ago.
@@ -75,12 +85,7 @@ course-s07-3f9a1c2b has been deploying for 2 min. Wait, or run again with FORCE=
 
 The name is the teammate's session; each person sees their own with `aws sts get-caller-identity --query Arn --output text` (the last part). Wait for them. If their deploy really stopped (for example their session expired) more than 15 minutes ago, run `FORCE=1 ./deploy.sh qc` (with your scenario). If the stack is still busy from the last deploy, you see `Your stack is still updating (UPDATE_IN_PROGRESS). Wait a few minutes and run again.`
 
-**If the deployer has to leave**, they copy their files to your team folder and the new deployer fetches them (replace `qc` with your scenario; do the same for `template.yaml` and `statemachine.asl.json`):
-
-```bash
-aws s3 cp scenarios/qc/app/handler.py "s3://$DATA_BUCKET/$SEAT/team/handler.py"
-aws s3 cp "s3://$DATA_BUCKET/$SEAT/team/handler.py" scenarios/qc/app/handler.py
-```
+**If the owner has to leave**, they deploy what they have first. Then anyone runs `./sync.sh` and takes over. If that deploy fails, they paste the files they changed into the team chat instead.
 
 ## The four milestones
 

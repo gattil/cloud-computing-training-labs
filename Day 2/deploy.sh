@@ -17,6 +17,9 @@ if STATUS=$(stack_busy "$SEAT-day2"); then
 fi
 lock_acquire || exit 1
 trap lock_release EXIT
+team_check "$SCENARIO" || exit 1
+SNAPSHOT=$(team_snapshot "$SCENARIO")
+trap 'lock_release; rm -rf "$SNAPSHOT"' EXIT
 
 REGISTRY="$ACCOUNT.dkr.ecr.$LAB_REGION.amazonaws.com"
 # A new tag on every run, so AWS notices that the image changed.
@@ -42,7 +45,10 @@ sam deploy \
   --no-confirm-changeset \
   --no-fail-on-empty-changeset
 
+team_save "$SCENARIO" "$SNAPSHOT"
+
 echo
-echo "Deployed. What was created:"
+echo "Deployed. Your files are now the team copy: teammates run ./sync.sh $SCENARIO to get them."
+echo "What was created:"
 aws_or_explain cloudformation describe-stacks --region "$LAB_REGION" --stack-name "$SEAT-day2" \
   --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output text

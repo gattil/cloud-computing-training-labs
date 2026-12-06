@@ -94,3 +94,90 @@ aws_or_explain() {
   [ -n "$err" ] && echo "$err" >&2
   return $rc
 }
+
+# --- Team copy ---------------------------------------------------------------
+# Every successful deploy uploads the deployed files to $SEAT/team/<scenario>/, so the
+# next deployer builds on top of it instead of silently undoing a teammate's work.
+TEAM_FILES="app/handler.py app/requirements.txt template.yaml statemachine.asl.json"
+_team_key() { echo "$SEAT/team/$1"; }
+
+# Prints the version of the team copy of scenario $1; prints nothing when nobody deployed it yet.
+# Lists first: the seat may only list its own folder, so reading a missing key gives AccessDenied, not 404.
+team_version() {
+  local key
+  key=$(aws_or_explain s3api list-objects-v2 --bucket "$DATA_BUCKET" \
+    --prefix "$(_team_key "$1")/version" --query 'Contents[0].Key' --output text) || return 1
+  [ "$key" = None ] || [ -z "$key" ] && return 0
+  aws_or_explain s3 cp "s3://$DATA_BUCKET/$(_team_key "$1")/version" -
+}
+
+# Succeeds when this CloudShell has the team's last deploy of scenario $1 (or there is none yet).
+team_check() {
+  local remote mine
+  remote=$(team_version "$1") || return 1
+  [ -z "$remote" ] && return 0
+  mine=$(cat "scenarios/$1/.team-version" 2>/dev/null || true)
+  [ "$remote" = "$mine" ] && return 0
+  echo "A teammate deployed after your last sync. Run ./sync.sh $1 first, then deploy again."
+  return 1
+}
+
+# Copies the files of scenario $1 into a new folder and prints it: the deploy saves this
+# snapshot, not files you may be editing in another tab while it runs.
+team_snapshot() {
+  local f d
+  d=$(mktemp -d "${TMPDIR:-/tmp}/team.XXXXXX")
+  for f in $TEAM_FILES; do mkdir -p "$(dirname "$d/$f")"; cp "scenarios/$1/$f" "$d/$f"; done
+  echo "$d"
+}
+
+# After a successful deploy: uploads snapshot $2 of scenario $1 as the team copy.
+team_save() {
+  local f v
+  v="$SESSION $(date +%s)"
+  for f in $TEAM_FILES; do
+    aws_or_explain s3 cp --quiet "$2/$f" "s3://$DATA_BUCKET/$(_team_key "$1")/$f" || return 1
+  done
+  # version last: a sync that reads the files before it never records the new version
+  echo "$v" | aws_or_explain s3 cp --quiet - "s3://$DATA_BUCKET/$(_team_key "$1")/version" || return 1
+  _team_base "$1" "$2"
+  echo "$v" > "scenarios/$1/.team-version"
+}
+
+# Remembers the files of scenario $1 just synced or deployed (from folder $2), so a later
+# sync can tell your own edits from files that are only older.
+_team_base() {
+  local f
+  for f in $TEAM_FILES; do
+    mkdir -p "$(dirname "scenarios/$1/.team-base/$f")"; cp "$2/$f" "scenarios/$1/.team-base/$f"
+  done
+}
+
+# Succeeds when you edited file $2 of scenario $1 since your last sync or deploy
+# (before the first one: since you cloned the code; outside git: whenever it exists).
+_team_edited() {
+  local dir="scenarios/$1"
+  [ -f "$dir/$2" ] || return 1
+  [ -f "$dir/.team-base/$2" ] && { ! cmp -s "$dir/$2" "$dir/.team-base/$2"; return; }
+  ! git -C "$dir" diff --quiet -- "$2" 2>/dev/null
+}
+
+# Replaces this CloudShell's files of scenario $1 with the team copy (version $2).
+# A file you edited since your last sync or deploy is kept next to it as <file>.mine.
+team_fetch() {
+  local f tmp dir="scenarios/$1" kept=""
+  tmp=$(_tmp)
+  for f in $TEAM_FILES; do
+    aws_or_explain s3 cp --quiet "s3://$DATA_BUCKET/$(_team_key "$1")/$f" "$tmp" || { rm -f "$tmp"; return 1; }
+    if ! cmp -s "$tmp" "$dir/$f"; then
+      _team_edited "$1" "$f" && cp "$dir/$f" "$dir/$f.mine" && kept="$kept $dir/$f.mine"
+      cp "$tmp" "$dir/$f"
+    fi
+  done
+  rm -f "$tmp"
+  _team_base "$1" "scenarios/$1"
+  echo "$2" > "$dir/.team-version"
+  echo "Your files now match your team's last deploy."
+  [ -z "$kept" ] || echo "Your own versions were kept as:$kept (copy back any change you still need; delete them otherwise)."
+  return 0
+}
