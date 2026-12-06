@@ -133,7 +133,7 @@ The local parts also work on your laptop with Python 3.12: the pytest tests in L
 
 ### Day 2: A Cloud Pipeline as a Team Project
 
-On Day 2 your team (up to 3 people, one shared AWS seat) builds a small pipeline in the cloud and pitches it: files in storage (S3), a container function that analyses them (Lambda), a results table (DynamoDB) and a workflow that chains the steps (Step Functions). Pick a scenario: sequencing QC, microscopy images or a lab sample tracker. Four milestones, each with a decision card, hints and a `./check.sh` command, then stretch goals and a pitch.
+On Day 2 your team (one shared AWS seat) builds a small pipeline in the cloud and pitches it: files in storage (S3), a container function that analyses them (Lambda), a results table (DynamoDB) and a workflow that chains the steps (Step Functions). Pick a scenario: sequencing QC, microscopy images or a lab sample tracker. Four milestones, each with a decision card, hints and a `./check.sh` command, then stretch goals and a pitch.
 
 📁 **Start here:** [`Day 2/README.md`](Day%202/README.md)
 

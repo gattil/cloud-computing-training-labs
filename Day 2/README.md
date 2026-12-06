@@ -28,8 +28,6 @@ Today your team builds a small pipeline in the cloud and presents it at the end.
 
 ## Form a team in the portal
 
-Teams have up to 3 people.
-
 1. **One person** opens the course portal, enters the class code and chooses **Start a new team**. The portal shows the team code ("Team K7MQ2XPA. Share this code with your teammates").
 2. **The others** enter the same class code, choose **Join a team** and type that team code.
 
