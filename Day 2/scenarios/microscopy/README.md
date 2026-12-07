@@ -2,9 +2,11 @@
 
 The microscope saves grayscale images of cells. Your pipeline counts the cells in each image and keeps the measurements in a table.
 
-```
- s07/input/cells1.png ─▶ s07-day2-process (count cells) ─▶ s07-day2-results (one item per image)
-                          ▲ called by the workflow s07-day2-pipeline
+```mermaid
+flowchart LR
+    I["s07/input/cells1.png"] --> P["s07-day2-process (count cells)"]
+    P --> R["s07-day2-results (one item per image)"]
+    W["workflow s07-day2-pipeline"] -.->|calls| P
 ```
 
 ## How to read this page

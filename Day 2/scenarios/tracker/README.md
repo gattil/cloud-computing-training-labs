@@ -2,9 +2,11 @@
 
 The lab's instruments write one result file per sample (DNA concentration, purity, RNA quality). Your pipeline checks each result file as it arrives and keeps the state of every sample in a table: result arrives → validate → update sample.
 
-```
- s07/input/S1.csv ─▶ s07-day2-process (validate) ─▶ s07-day2-results (state of each sample)
-                      ▲ called by the workflow s07-day2-pipeline
+```mermaid
+flowchart LR
+    I["s07/input/S1.csv"] --> P["s07-day2-process (validate)"]
+    P --> R["s07-day2-results (state of each sample)"]
+    W["workflow s07-day2-pipeline"] -.->|calls| P
 ```
 
 ## How to read this page

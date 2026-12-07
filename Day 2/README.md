@@ -2,13 +2,11 @@
 
 Today your team builds a small pipeline in the cloud and presents it at the end. The same four steps work for every team: **store** the data, **process** it in a function, **record** the results in a table, **chain** the steps in a workflow. At each step your team makes one real decision and writes down why.
 
-```
- Storage (S3)        Function (Lambda)        Table (DynamoDB)
- ┌───────────┐ file  ┌─────────────────┐ save  ┌──────────────┐
- │ s07/input │ ────▶ │ s07-day2-process│ ────▶ │ s07-day2-    │
- └───────────┘       └─────────────────┘       │ results      │
-        ▲                    ▲                 └──────────────┘
-        └──── Workflow (Step Functions): s07-day2-pipeline
+```mermaid
+flowchart LR
+    S["Storage (S3): s07/input"] -->|file| F["Function (Lambda): s07-day2-process"]
+    F -->|save| T["Table (DynamoDB): s07-day2-results"]
+    W["Workflow (Step Functions): s07-day2-pipeline"] -.->|runs| F
 ```
 
 - **S3**: storage for files, in folders. Your team has one folder, named after your seat.

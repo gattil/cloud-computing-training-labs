@@ -2,9 +2,11 @@
 
 FASTQ files arrive from the sequencer. Your pipeline computes quality numbers for each sample (read count, read length, GC content, base quality) and keeps them in a table.
 
-```
- s07/input/S1.fastq ─▶ s07-day2-process (QC) ─▶ s07-day2-results (one item per sample)
-                        ▲ called by the workflow s07-day2-pipeline
+```mermaid
+flowchart LR
+    I["s07/input/S1.fastq"] --> P["s07-day2-process (QC)"]
+    P --> R["s07-day2-results (one item per sample)"]
+    W["workflow s07-day2-pipeline"] -.->|calls| P
 ```
 
 ## How to read this page

@@ -355,13 +355,17 @@ In this course, each student is a **seat**, for example `s07`. Everything you de
 4. Inside the stack is your Lambda function, named `<seat>-fasta-validator`, for example `s07-fasta-validator`.
 5. The function runs with a **role** that was prepared for you in advance (`<seat>-lambda-exec`). A role says what the function is allowed to do. Yours may only write logs.
 
-```
- CloudShell                         AWS (eu-west-1)
- ┌──────────────┐   sam deploy    ┌───────────────────────────────┐
- │ your code    │ ──────────────▶ │ stack s07-lab1                │
- │ template.yaml│                 │   └─ function                 │
- └──────────────┘                 │      s07-fasta-validator      │
-                                  └───────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph CS["CloudShell"]
+        C["your code + template.yaml"]
+    end
+    subgraph AWS["AWS (eu-west-1)"]
+        subgraph ST["stack s07-lab1"]
+            F["function s07-fasta-validator"]
+        end
+    end
+    C -->|sam deploy| F
 ```
 
 It takes about one minute. At the end it prints a command, like this (with your seat):

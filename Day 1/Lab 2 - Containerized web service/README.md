@@ -344,12 +344,18 @@ Stop any local service first (`Ctrl+C`). Then run:
 4. It runs `sam deploy`. AWS creates a stack `<seat>-lab2` with a Lambda function `<seat>-fasta-service` that runs your image, plus a **public URL** for it.
 5. It prints the URL and a ready-to-use curl command.
 
-```
- CloudShell               ECR (registry)          AWS Lambda
- ┌────────────┐  push   ┌──────────────┐  run   ┌─────────────────────┐
- │ docker     │ ──────▶ │ s07-lab2     │ ─────▶ │ s07-fasta-service   │
- │ build      │         │ image        │        │ + public URL        │
- └────────────┘         └──────────────┘        └─────────────────────┘
+```mermaid
+flowchart LR
+    subgraph CS["CloudShell"]
+        D["docker build"]
+    end
+    subgraph ECR["ECR (registry)"]
+        I["image s07-lab2"]
+    end
+    subgraph L["AWS Lambda"]
+        S["s07-fasta-service + public URL"]
+    end
+    D -->|push| I -->|run| S
 ```
 
 The first run takes a few minutes. At the end you see something like this (your URL is different):
