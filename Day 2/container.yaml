@@ -1,0 +1,31 @@
+# AWS SAM template for the container stretch goal. ./container.sh fills in the parameters.
+# It creates one more function, s07-day2-process-container: the same handler.py as your
+# console function, but packed in a container image. It saves into the same table.
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  # Your personal prefix (for example s07).
+  SeatPrefix:
+    Type: String
+  # The container image that container.sh just built and pushed.
+  ImageUri:
+    Type: String
+  # The shared bucket that holds your files under <seat>/.
+  DataBucket:
+    Type: String
+
+Resources:
+  ContainerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${SeatPrefix}-day2-process-container"
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
+      MemorySize: 512
+      Timeout: 60
+      Environment:
+        Variables:
+          DATA_BUCKET: !Ref DataBucket
+          TABLE: !Sub "${SeatPrefix}-day2-results"

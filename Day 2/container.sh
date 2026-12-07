@@ -1,25 +1,27 @@
 #!/usr/bin/env bash
-# Builds your container, stores it in AWS and deploys the team project.
-# Run it from this folder: ./deploy.sh <qc|microscopy|tracker>
+# Stretch goal: packs scenarios/<scenario>/app into a container and runs it as a second
+# function, next to the one you edit in the console. It does not touch that one.
+# Run it from this folder: ./container.sh <qc|microscopy|tracker>
 set -euo pipefail
 cd "$(dirname "$0")"
 case "${1:-}" in
   qc|microscopy|tracker) SCENARIO=$1 ;;
-  *) echo "Usage: ./deploy.sh <qc|microscopy|tracker>"; exit 1 ;;
+  *) echo "Usage: ./container.sh <qc|microscopy|tracker>"; exit 1 ;;
 esac
 source lib/guard.sh
 aws_or_explain sts get-caller-identity >/dev/null # explains an expired sign-in before seat.sh can fail
 source "../Day 1/seat.sh"
 
-if STATUS=$(stack_busy "$SEAT-day2"); then
-  echo "Your stack is still updating ($STATUS). Wait a few minutes and run again."
-  exit 1
-fi
-lock_acquire || exit 1
-trap lock_release EXIT
-team_check "$SCENARIO" || exit 1
-SNAPSHOT=$(team_snapshot "$SCENARIO")
-trap 'lock_release; rm -rf "$SNAPSHOT"' EXIT
+STACK="$SEAT-day2-container"
+STATUS=$(stack_status "$STACK")
+case "$STATUS" in
+  *_IN_PROGRESS)
+    echo "A teammate is running this right now ($STATUS). Wait a few minutes and run again."
+    exit 1 ;;
+  ROLLBACK_COMPLETE) # what a failed first run leaves behind; it blocks every new try
+    aws_or_explain cloudformation delete-stack --region "$LAB_REGION" --stack-name "$STACK"
+    aws_or_explain cloudformation wait stack-delete-complete --region "$LAB_REGION" --stack-name "$STACK" ;;
+esac
 
 REGISTRY="$ACCOUNT.dkr.ecr.$LAB_REGION.amazonaws.com"
 # A new tag on every run, so AWS notices that the image changed.
@@ -33,22 +35,15 @@ PASSWORD=$(aws_or_explain ecr get-login-password --region "$LAB_REGION")
 echo "$PASSWORD" | docker login --username AWS --password-stdin "$REGISTRY"
 docker push "$IMAGE"
 
-# 3. Deploy: create (or update) the project from template.yaml
+# 3. Create (or update) the second function from container.yaml
 sam deploy \
-  --template-file "scenarios/$SCENARIO/template.yaml" \
-  --stack-name "$SEAT-day2" \
+  --template-file container.yaml \
+  --stack-name "$STACK" \
   --region "$LAB_REGION" \
-  --s3-bucket "$SAM_BUCKET" \
-  --s3-prefix "$SEAT/day2" \
   --image-repository "$REGISTRY/$SEAT-lab2" \
   --parameter-overrides "SeatPrefix=$SEAT" "ImageUri=$IMAGE" "DataBucket=$DATA_BUCKET" \
   --no-confirm-changeset \
   --no-fail-on-empty-changeset
 
-team_save "$SCENARIO" "$SNAPSHOT"
-
 echo
-echo "Deployed. Your files are now the team copy: teammates run ./sync.sh $SCENARIO to get them."
-echo "What was created:"
-aws_or_explain cloudformation describe-stacks --region "$LAB_REGION" --stack-name "$SEAT-day2" \
-  --query 'Stacks[0].Outputs[].[OutputKey,OutputValue]' --output text
+echo "Your container function is ready: $SEAT-day2-process-container"

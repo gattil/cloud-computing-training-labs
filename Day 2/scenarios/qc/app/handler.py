@@ -5,7 +5,7 @@ import os
 from decimal import Decimal
 from pathlib import PurePosixPath
 
-import boto3  # the AWS library for Python, already installed in the container
+import boto3  # the AWS library for Python, already installed in Lambda
 
 
 def read_object(key):

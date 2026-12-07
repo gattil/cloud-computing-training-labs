@@ -5,7 +5,7 @@ import os
 from decimal import Decimal
 from pathlib import PurePosixPath
 
-import boto3  # the AWS library for Python, already installed in the container
+import boto3  # the AWS library for Python, already installed in Lambda
 
 
 def read_object(key):
@@ -27,7 +27,7 @@ def analyse(data):
     Cells are bright spots on a dark background. One way: turn the image into
     an array of numbers, keep the pixels brighter than a threshold, then count
     the groups of touching bright pixels ("connected components").
-    The container has Pillow (PIL), numpy and scipy installed for this. Import
+    Your layer (./layer.sh) has Pillow (PIL), numpy and scipy for this. Import
     them here, inside the function, for example: from scipy import ndimage
     """
     raise NotImplementedError("Milestone 2: your analysis goes here")

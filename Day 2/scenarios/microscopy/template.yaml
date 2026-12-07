@@ -1,17 +1,15 @@
-# AWS SAM template for the team project. ./deploy.sh fills in the parameters.
-# It creates three things, all named after your seat (for example s07):
-#   s07-day2-process   the function that analyses one file (your container)
+# AWS SAM template for the team project. ./setup.sh uses it once, to create three
+# things, all named after your seat (for example s07). They start empty; your team
+# fills them in in the AWS console.
+#   s07-day2-process   the function that analyses one file (starts as app/handler.py)
 #   s07-day2-results   the table where results are kept
-#   s07-day2-pipeline  the workflow that chains the steps (statemachine.asl.json)
+#   s07-day2-pipeline  the workflow that chains the steps (starts as statemachine.asl.json)
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 
 Parameters:
   # Your personal prefix (for example s07).
   SeatPrefix:
-    Type: String
-  # The container image that deploy.sh just built and pushed.
-  ImageUri:
     Type: String
   # The shared bucket that holds your files under <seat>/.
   DataBucket:
@@ -22,8 +20,10 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: !Sub "${SeatPrefix}-day2-process"
-      PackageType: Image
-      ImageUri: !Ref ImageUri
+      Runtime: python3.12
+      # file name "handler", function name "lambda_handler"
+      Handler: handler.lambda_handler
+      CodeUri: app/handler.py
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
       MemorySize: 512
       Timeout: 60
@@ -52,10 +52,6 @@ Resources:
       Name: !Sub "${SeatPrefix}-day2-pipeline"
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-states-exec"
       DefinitionUri: statemachine.asl.json
-      # In statemachine.asl.json, write "${ProcessFunctionArn}" where you need your
-      # function; AWS fills in the real name.
-      DefinitionSubstitutions:
-        ProcessFunctionArn: !GetAtt ProcessFunction.Arn
 
 Outputs:
   FunctionName:

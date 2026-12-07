@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-check for check.sh and deploy.sh. Run: bash "Day 2/lib/test_check.sh"
+# Self-check for check.sh and setup.sh. Run: bash "Day 2/lib/test_check.sh"
 cd "$(dirname "$0")/.." || exit 1
 fail() { echo "FAIL: $1"; exit 1; }
 command -v jq >/dev/null || fail "jq is needed for these tests"
@@ -16,6 +16,7 @@ case "$1 $2" in
   "sts get-caller-identity")
     [ "${EXPIRED_STS:-}" = 1 ] && { echo "An error occurred (ExpiredToken)" >&2; exit 255; }
     [[ "$*" == *Account* ]] && echo 123456789012 || echo "arn:aws:sts::123456789012:assumed-role/student-s07/2026-12-09-s07-a1b2c3d4" ;;
+  "cloudformation describe-stacks") echo "${STACK_STATUS:-}" ;;
   "s3api list-objects-v2")
     [ "${EXPIRED:-}" = 1 ] && { echo "An error occurred (ExpiredToken)" >&2; exit 255; }
     echo "${KEYS:-None}" ;;
@@ -28,7 +29,9 @@ case "$1 $2" in
     [[ "$*" == *SUCCEEDED* ]] && echo "${OKEXEC:-None}" || echo "${LAST:-None}" ;;
 esac
 STUB
-chmod +x "$D/bin/aws"
+# setup.sh must never reach sam in these tests
+printf '#!/usr/bin/env bash\necho "SAM CALLED: $*"\n' > "$D/bin/sam"
+chmod +x "$D/bin/aws" "$D/bin/sam"
 export PATH="$D/bin:$PATH" TMPDIR="$D"
 
 # run <check>: sets $out and $rc, runs with the same strict mode a student's shell gets
@@ -89,8 +92,8 @@ unset NOSM
 # expired at the very start (before seat.sh): standard message, exit 1, for both scripts
 export EXPIRED_STS=1
 run store; [ "$rc" = 1 ] && [[ "$out" == *"in the portal again"* && "$out" != *"ExpiredToken"* ]] || fail "check expired start: '$out'"
-out=$(bash deploy.sh qc 2>&1) && fail "deploy ran with expired sign-in"
-[[ "$out" == *"in the portal again"* && "$out" != *"ExpiredToken"* ]] || fail "deploy expired start: '$out'"
+out=$(bash setup.sh qc 2>&1) && fail "setup ran with expired sign-in"
+[[ "$out" == *"in the portal again"* && "$out" != *"ExpiredToken"* ]] || fail "setup expired start: '$out'"
 unset EXPIRED_STS
 
 # sign-in expires mid-run: standard message, no false "does not exist", exit 1, no temp file left
@@ -108,8 +111,20 @@ unset LATE
 
 # unknown check and unknown scenario: friendly usage, exit 1, before any aws call
 run nonsense; [ "$rc" = 1 ] && [[ "$out" == *"Usage"* ]] || fail "check usage: '$out'"
-out=$(bash deploy.sh nonsense 2>&1) && fail "deploy accepted unknown scenario"
-[[ "$out" == *"Usage"*"qc|microscopy|tracker"* ]] || fail "deploy usage: '$out'"
+out=$(bash setup.sh nonsense 2>&1) && fail "setup accepted unknown scenario"
+[[ "$out" == *"Usage"*"qc|microscopy|tracker"* ]] || fail "setup usage: '$out'"
+
+# setup on a project that exists: changes nothing, shows the links, exit 0
+out=$(STACK_STATUS=UPDATE_COMPLETE bash setup.sh qc 2>&1) || fail "setup on an existing project failed: '$out'"
+[[ "$out" == *"Nothing was changed"* && "$out" == *"functions/s07-day2-process"* && "$out" != *"SAM CALLED"* ]] \
+  || fail "setup on an existing project: '$out'"
+# a teammate's setup is still running: wait, exit 1
+out=$(STACK_STATUS=CREATE_IN_PROGRESS bash setup.sh qc 2>&1) && fail "setup ran during a teammate's setup"
+[[ "$out" == *"Wait two minutes"* && "$out" != *"SAM CALLED"* ]] || fail "setup during setup: '$out'"
+# no project yet: creates it without the container parameters
+out=$(bash setup.sh qc 2>&1) || fail "first setup failed: '$out'"
+[[ "$out" == *"SAM CALLED: deploy"*"scenarios/qc/template.yaml"* && "$out" == *"Your project is ready"* && "$out" != *ImageUri* ]] \
+  || fail "first setup: '$out'"
 
 rm -rf "$D"
 echo ok
