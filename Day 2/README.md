@@ -56,25 +56,7 @@ Today you use two things, both in your browser:
 | **AWS console** | The web pages of AWS: one page per function, table and workflow | Most of the day: you type your code and your workflow here and watch them run |
 | **CloudShell** | A terminal inside the console | The setup, uploads, and `./check.sh` |
 
-1. In the portal, click **Open AWS workspace**. CloudShell opens, inside the AWS console.
-2. Get the code. This works whether or not you have the folder from Day 1.
-
-   📋 **Paste this into CloudShell**
-   ```bash
-   cd ~ && git clone https://github.com/gattil/cloud-computing-training-labs.git 2>/dev/null; cd ~/cloud-computing-training-labs && git pull && cd "Day 2"
-   ```
-3. Load your seat's names into this terminal (`$SEAT`, `$DATA_BUCKET` and others).
-
-   📋 **Paste this into CloudShell**
-   ```bash
-   source "../Day 1/seat.sh"
-   ```
-   👀 **You should see**
-   ```
-   Signed in as seat s07, deploying to eu-west-1
-   ```
-
-All commands in today's texts run from this `Day 2` folder. Run step 3 again in every new tab and after every new sign-in.
+Your scenario README walks you through everything, starting with **Step 0: open your terminal**.
 
 ## Pick a scenario
 
@@ -84,13 +66,7 @@ All commands in today's texts run from this `Day 2` folder. Run step 3 again in 
 | [Microscopy images](scenarios/microscopy/README.md) | PNG images of cells | counts cells | measurements per image |
 | [Lab sample tracker](scenarios/tracker/README.md) | lab result files (CSV) | checks a result file | the state of each sample |
 
-Open your scenario's README. It has the setup, the milestones, decision cards, chatbot questions and hints. Its first section, **How to read this page**, explains the blocks every step is made of (🖱️ Do this, 📋 Paste this, 👀 You should see...).
-
-## Set up once, then work in the console
-
-**One person** per team runs `./setup.sh` with your scenario, for example `./setup.sh qc`. It creates your team's empty function, table and workflow, and prints a link to each. Send the links to your teammates. Your scenario README shows it step by step.
-
-After that, nobody deploys anything from CloudShell: you fill in the function and the workflow in the AWS console, where the whole team sees the same thing. Running `./setup.sh` again is safe: it only shows the links.
+Open your scenario's README. It has Step 0 (open your terminal), the setup, the milestones, decision cards, chatbot questions and hints. Its first section, **How to read this page**, explains the blocks every step is made of (🖱️ Do this, 📋 Paste this, 👀 You should see...).
 
 ## Share the work
 
@@ -127,7 +103,7 @@ can present it; the code is not needed.
 
 ## If something goes wrong
 
-- **Your session expired** (sessions last 1 hour; the console signs you out, and commands fail with an "expired" message). Click **Open AWS workspace** in the portal again. Your files in CloudShell are kept, and so is everything you saved in the console. Then run `cd ~/cloud-computing-training-labs/"Day 2" && source "../Day 1/seat.sh"` again. Sign in through the portal first: with an expired sign-in, `source` closes the CloudShell tab.
+- **Your session expired** (sessions last 1 hour; the console signs you out, and commands fail with an "expired" message). Click **Open AWS workspace** in the portal again, then run Step 0 of your scenario README again. Your files in CloudShell are kept, and so is everything you saved in the console.
 - **You lost the links**: run `./setup.sh` with your scenario again. It shows them and changes nothing.
 - **The setup failed**: run it again. It first removes what the failed try left behind.
 - **You want to start over with an empty project**: this deletes your function's code, your workflow and your table. Run `aws cloudformation delete-stack --stack-name "$SEAT-day2"`, then `aws cloudformation wait stack-delete-complete --stack-name "$SEAT-day2"`, then `./setup.sh` with your scenario.

@@ -49,13 +49,39 @@ Wherever you see `s07`, read your own seat. Write each decision and its reason o
 
 ---
 
+## Step 0: open your terminal (everyone)
+
+**Who does this?** Everyone, in their own CloudShell. **Run it again** after every new sign-in (sessions last 1 hour) and in every new CloudShell tab.
+
+### 🖱️ Do this
+
+In the course portal, click **Open AWS workspace**. CloudShell opens, inside the AWS console.
+
+### 📋 Paste this into CloudShell
+
+It gets the code (or updates it), goes into the `Day 2` folder and loads your seat's names (`$SEAT`, `$DATA_BUCKET` and others).
+
+```bash
+cd ~ && git clone https://github.com/gattil/cloud-computing-training-labs.git 2>/dev/null; cd ~/cloud-computing-training-labs && git pull && cd "Day 2" && source "../Day 1/seat.sh"
+```
+
+### 👀 You should see
+
+```
+Signed in as seat s07, deploying to eu-west-1
+```
+
+All commands on this page run in this `Day 2` folder.
+
+---
+
 ## Setup: create the empty project (once per team)
 
 **Who does this?** One person: ______
 
 ### 🖱️ Do this
 
-In CloudShell, in the `Day 2` folder, with your seat's names loaded (steps 1 to 3 of the [Day 2 README](../../README.md)), run the setup. It takes about two minutes.
+In CloudShell, after Step 0, run the setup. It takes about two minutes.
 
 ### 📋 Paste this into CloudShell
 
@@ -127,6 +153,8 @@ The table uses the file name as the sample ID (`cells1.png` → `cells1`).
 If you rename, use your new names wherever this page says `cells1`.
 
 ### ✅ Check
+
+New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-everyone) first.
 
 ```bash
 ./check.sh store
@@ -271,6 +299,8 @@ And the timeout: short (10 s) stops a stuck run early; long (60 s) leaves room f
 
 ### ✅ Check
 
+New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-everyone) first.
+
 ```bash
 ./check.sh process
 ```
@@ -347,6 +377,8 @@ One row with `sampleId` `cells1` and one column per number. Run the function tes
 If the function test shows `is not JSON serializable` (for example `int64`), a number is a numpy number, not a plain Python one. Turn it into one with `float(...)` or `int(...)`.
 
 ### ✅ Check
+
+New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-everyone) first.
 
 ```bash
 ./check.sh process && ./check.sh record
@@ -446,6 +478,8 @@ The run's page, with the **Graph view**: green states worked; a red state shows 
 ![A finished workflow run: Execution status Succeeded](../../img/workflow-run.png)
 
 ### ✅ Check
+
+New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-everyone) first.
 
 Wait until the runs have finished.
 
