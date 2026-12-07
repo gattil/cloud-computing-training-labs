@@ -197,7 +197,7 @@ Use your own seat instead of `s07`.
 A green box, `Executing function: succeeded`. Click **Details**: your numbers plus the sample ID, for example
 
 ```json
-{"reads": 60, "meanLength": 95.2, "gc": 48.31, "meanQuality": 34.9, "sampleId": "S1"}
+{"reads": 60, "meanLength": 99.6, "gc": 50.67, "meanQuality": 35.0, "sampleId": "S1"}
 ```
 
 ![Green test result: Executing function succeeded, with the response under Details](../../img/qc-m2-test-ok.png)
