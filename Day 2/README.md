@@ -32,11 +32,11 @@ _DynamoDB: a table_`"]
 
 | Time | Block |
 |---|---|
-| 0:00-0:20 | Toolbox tour (instructor): S3, Lambda (code in the console, layers, containers), DynamoDB, Step Functions, ECS (demo), a web page for the Lab 1 function ([Day 1, Lab 3](../Day%201/Lab%203%20-%20Web%20function/README.md)). Why the cloud for prototyping: pay per use, visible cost. |
-| 0:20-0:35 | Teams form, pick a scenario, sketch the pipeline on the [pitch template](pitch-template.md), one service per box |
-| 0:35-2:10 | Milestones 1-4, then a stretch goal. Instructor check-in around 1:15. |
-| 2:10-2:30 | Prepare the pitch from your decision cards |
-| 2:30-3:00 | Presentations: about 6 minutes per team plus questions |
+| 15 min | Toolbox tour (instructor): S3, Lambda (code in the console, layers, containers), DynamoDB, Step Functions, ECS (demo), a web page for the Lab 1 function ([Day 1, Lab 3](../Day%201/Lab%203%20-%20Web%20function/README.md)). Why the cloud for prototyping: pay per use, visible cost. |
+| 15 min | Teams form, pick a scenario, sketch the pipeline on the [pitch template](pitch-template.md), one service per box |
+| 1h 45 min | Milestones 1-4, then a stretch goal. We check-in after approx 1h |
+| 15 min | Prepare the pitch from your decision cards |
+| 20 min | Presentations: about 6 minutes per team plus questions |
 
 ## Form a team in the portal
 
@@ -122,7 +122,8 @@ Your scenario README has the details.
 
 ## The pitch
 
-At 2:10 fill in the [pitch template](pitch-template.md) from your decision cards: a diagram, your four decisions with reasons, the cost, and what changes at 100× scale. Anyone in the team can present it; the code is not needed.
+After about 2 hours fill in the [pitch template](pitch-template.md) from your decision cards: a diagram, your four decisions with reasons, the cost, and what changes at 100× scale. Anyone in the team 
+can present it; the code is not needed.
 
 ## If something goes wrong
 
