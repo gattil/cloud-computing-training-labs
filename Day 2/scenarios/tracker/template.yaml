@@ -23,7 +23,8 @@ Resources:
       Runtime: python3.12
       # file name "handler", function name "lambda_handler"
       Handler: handler.lambda_handler
-      CodeUri: app/handler.py
+      # A folder, not a file: Lambda only accepts a zip. setup.sh puts only handler.py in it.
+      CodeUri: app/
       Role: !Sub "arn:aws:iam::${AWS::AccountId}:role/seats/${SeatPrefix}-lambda-exec"
       MemorySize: 512
       Timeout: 60

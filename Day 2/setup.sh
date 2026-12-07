@@ -28,8 +28,14 @@ case "$STATUS" in
 esac
 
 if [ -z "$STATUS" ]; then
+  # Copy only handler.py, so your function holds just that file (no Dockerfile or tests).
+  W=$(mktemp -d "${TMPDIR:-/tmp}/setup.XXXXXX")
+  trap 'rm -rf "$W"' EXIT
+  mkdir "$W/app"
+  cp "scenarios/$SCENARIO/template.yaml" "$W/"
+  cp "scenarios/$SCENARIO/app/handler.py" "$W/app/"
   sam deploy \
-    --template-file "scenarios/$SCENARIO/template.yaml" \
+    --template-file "$W/template.yaml" \
     --stack-name "$STACK" \
     --region "$LAB_REGION" \
     --s3-bucket "$SAM_BUCKET" \

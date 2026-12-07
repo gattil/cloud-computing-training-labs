@@ -30,7 +30,7 @@ case "$1 $2" in
 esac
 STUB
 # setup.sh must never reach sam in these tests
-printf '#!/usr/bin/env bash\necho "SAM CALLED: $*"\n' > "$D/bin/sam"
+printf '#!/usr/bin/env bash\necho "SAM CALLED: $*"\n[ "$1" = deploy ] && echo "CODE: $(ls "$(dirname "$3")/app" 2>/dev/null)"\n' > "$D/bin/sam"
 chmod +x "$D/bin/aws" "$D/bin/sam"
 export PATH="$D/bin:$PATH" TMPDIR="$D"
 
@@ -123,7 +123,7 @@ out=$(STACK_STATUS=CREATE_IN_PROGRESS bash setup.sh qc 2>&1) && fail "setup ran 
 [[ "$out" == *"Wait two minutes"* && "$out" != *"SAM CALLED"* ]] || fail "setup during setup: '$out'"
 # no project yet: creates it without the container parameters
 out=$(bash setup.sh qc 2>&1) || fail "first setup failed: '$out'"
-[[ "$out" == *"SAM CALLED: deploy"*"scenarios/qc/template.yaml"* && "$out" == *"Your project is ready"* && "$out" != *ImageUri* ]] \
+[[ "$out" == *"SAM CALLED: deploy"*"/template.yaml"* && "$out" == *"CODE: handler.py"$'\n'* && "$out" == *"Your project is ready"* && "$out" != *ImageUri* ]] \
   || fail "first setup: '$out'"
 
 rm -rf "$D"
