@@ -31,8 +31,8 @@ if [ -z "$STATUS" ]; then
   # Copy only handler.py, so your function holds just that file (no Dockerfile or tests).
   W=$(mktemp -d "${TMPDIR:-/tmp}/setup.XXXXXX")
   trap 'rm -rf "$W"' EXIT
-  mkdir "$W/app"
-  cp "scenarios/$SCENARIO/template.yaml" "$W/"
+  cp -R "scenarios/$SCENARIO/." "$W/"
+  rm -rf "$W/app" && mkdir "$W/app"
   cp "scenarios/$SCENARIO/app/handler.py" "$W/app/"
   sam deploy \
     --template-file "$W/template.yaml" \
