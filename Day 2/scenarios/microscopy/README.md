@@ -95,6 +95,10 @@ upload: scenarios/microscopy/data/input/cells1.png to s3://.../s07/input/cells1.
 ```
 In the console: `cells1.png`, `cells2.png` and `cells3.png` in the folder `input/`.
 
+![CloudShell: three upload lines, then ./check.sh store says 3 files in s01/input/](../../img/microscopy-m1-upload.png)
+
+![S3 console, folder input/: cells1.png, cells2.png and cells3.png](../../img/microscopy-m1-files.png)
+
 > Always use the **Files** link. If you open S3 another way and see "Access denied", that is because you may only look into your own folder.
 
 ### 🤔 Decide: how do you name your images? (decision card 1)
@@ -186,7 +190,7 @@ Your layer is ready. Copy this line (its ARN), you paste it in the Lambda consol
 
   arn:aws:lambda:eu-west-1:...:layer:s07-day2-libs:1
 ```
-In the console, under **Layers**: one row, `s07-day2-libs`, version 1.
+In the console, under **Layers**: one row, `s07-day2-libs`, with the version number from the ARN (1 the first time; every `./layer.sh` run adds one).
 
 Without the layer, the function test stops with `No module named 'numpy'`. More about layers: [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html).
 
@@ -195,6 +199,8 @@ Without the layer, the function test stops with `No module named 'numpy'`. More 
 1. Open the **Function** link from the setup. You are on the page of `s07-day2-process`, on the **Code** tab. The editor shows the file `handler.py`.
 2. Find `def analyse(data):`. Replace the line `raise NotImplementedError("Milestone 2: your analysis goes here")` with your own code. Keep the 4 spaces at the start of each line.
 3. Click **Deploy** (next to the editor). Until you do, AWS still runs the old code.
+
+![Lambda console, Code tab: handler.py in the editor at def analyse, the Deploy and Test buttons on the left](../../img/microscopy-m2-code.png)
 
 ### 👀 You should see
 
@@ -208,6 +214,8 @@ A green bar: `Successfully updated the function s07-day2-process`.
 2. **Event name:** type `cells1`.
 3. **Event JSON:** delete what is there and paste the line below.
 4. Click **Save**, then **Test**.
+
+![Test tab: Event name cells1 and the Event JSON with the key of cells1.png](../../img/microscopy-m2-test-event.png)
 
 ### 📋 Paste this into Event JSON
 
@@ -225,7 +233,9 @@ A green box, `Executing function: succeeded`. Click **Details**: your numbers pl
 {"cells": 12, "meanArea": 41.5, "sampleId": "cells1"}
 ```
 
-`cells1` has 12 cells, `cells2` 25, `cells3` 40 (some touch, so a count close to that is fine).
+`cells1` has 12 cells, `cells2` 25, `cells3` 40. Touching cells count as one group, so your count can be lower (with the threshold 100 from hint 3: 10, 22 and 27).
+
+![Green test result: Executing function succeeded, with the response under Details](../../img/microscopy-m2-test-ok.png)
 
 A red box means your code stopped: read the `errorMessage`. `Milestone 2: your analysis goes here` means you did not click **Deploy** yet.
 
@@ -315,6 +325,8 @@ write_result(...)   # at the "Milestone 3" comment: save the same dict that the 
 
 One row with `sampleId` `cells1` and one column per number. Run the function test again: still one row, because the same key replaces the item.
 
+![DynamoDB Explore items after Run: Completed, one item per image after testing all three (cells1 to cells3)](../../img/microscopy-m3-table.png)
+
 If the function test shows `is not JSON serializable` (for example `int64`), a number is a numpy number, not a plain Python one. Turn it into one with `float(...)` or `int(...)`.
 
 ### ✅ Check
@@ -399,6 +411,8 @@ The picture next to the code now shows your states (your Task, and your failure 
 2. In **Input**, delete what is there and paste the line below.
 3. Click **Start execution**.
 4. Do the same for `cells2` and `cells3`.
+
+![Start execution box: the Input holds the key of cells1.png](../../img/microscopy-m4-start.png)
 
 ### 📋 Paste this into Input
 
@@ -501,7 +515,7 @@ Duration: 41.20 ms   Billed duration: 42 ms   Resources configured: 512 MB   Max
 #### 🖱️ Do this
 
 1. Upload the damaged image to its own folder, never into `input/` (block below).
-2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/cells4.png"}` (your own seat).
+2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/cells4.png"}` (your own seat). If your workflow has the `Map` state from stretch goal 1, it expects a list: use `{"keys": [{"key": "s07/broken/cells4.png"}]}`.
 3. Look at the run. Did it follow your path?
 
 #### 📋 Paste this into CloudShell

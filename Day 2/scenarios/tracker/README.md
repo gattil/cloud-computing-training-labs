@@ -102,6 +102,10 @@ upload: scenarios/tracker/data/input/S1.csv to s3://.../s07/input/S1.csv
 ```
 In the console: `S1.csv`, `S2.csv` and `S3.csv` in the folder `input/`.
 
+![CloudShell: three upload lines, then ./check.sh store says 3 files in s01/input/](../../img/tracker-m1-upload.png)
+
+![S3 console, folder input/: S1.csv, S2.csv and S3.csv](../../img/tracker-m1-files.png)
+
 > Always use the **Files** link. If you open S3 another way and see "Access denied", that is because you may only look into your own folder.
 
 ### 🤔 Decide: how do you name your result files? (decision card 1)
@@ -175,6 +179,8 @@ values = {row["assay"]: float(row["value"]) for row in rows}
 2. Find `def analyse(data):`. Replace the line `raise NotImplementedError("Milestone 2: your analysis goes here")` with your own code. Keep the 4 spaces at the start of each line.
 3. Click **Deploy** (next to the editor). Until you do, AWS still runs the old code.
 
+![Lambda console, Code tab: handler.py in the editor at def analyse, the Deploy and Test buttons on the left](../../img/tracker-m2-code.png)
+
 ### 👀 You should see
 
 A green bar: `Successfully updated the function s07-day2-process`.
@@ -187,6 +193,8 @@ A green bar: `Successfully updated the function s07-day2-process`.
 2. **Event name:** type `S1`.
 3. **Event JSON:** delete what is there and paste the line below.
 4. Click **Save**, then **Test**.
+
+![Test tab: Event name S1 and the Event JSON with the key of S1.csv](../../img/tracker-m2-test-event.png)
 
 ### 📋 Paste this into Event JSON
 
@@ -203,6 +211,8 @@ A green box, `Executing function: succeeded`. Click **Details**: your state plus
 ```json
 {"state": "passed", "rin": 8.9, "sampleId": "S1"}
 ```
+
+![Green test result: Executing function succeeded, with the response under Details](../../img/tracker-m2-test-ok.png)
 
 A red box means your code stopped: read the `errorMessage`. `Milestone 2: your analysis goes here` means you did not click **Deploy** yet.
 
@@ -292,6 +302,8 @@ write_result(...)   # at the "Milestone 3" comment: save the same dict that the 
 
 One row with `sampleId` `S1` and one column per value. Run the function test again: still one row, because the same key replaces the item.
 
+![DynamoDB Explore items after Run: Completed, one item per file after testing all three (S1 to S3)](../../img/tracker-m3-table.png)
+
 If the function test shows `is not JSON serializable`, your result holds something that is not a number, text, list or dict. Turn it into one of those.
 
 ### ✅ Check
@@ -376,6 +388,8 @@ The picture next to the code now shows your states (your Task, and your failure 
 2. In **Input**, delete what is there and paste the line below.
 3. Click **Start execution**.
 4. Do the same for `S2` and `S3`.
+
+![Start execution box: the Input holds the key of S1.csv](../../img/tracker-m4-start.png)
 
 ### 📋 Paste this into Input
 
@@ -478,7 +492,7 @@ Duration: 41.20 ms   Billed duration: 42 ms   Resources configured: 512 MB   Max
 #### 🖱️ Do this
 
 1. Upload the damaged file to its own folder, never into `input/` (block below).
-2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/S4.csv"}` (your own seat).
+2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/S4.csv"}` (your own seat). If your workflow has the `Map` state from stretch goal 1, it expects a list: use `{"keys": [{"key": "s07/broken/S4.csv"}]}`.
 3. Look at the run. Did it follow your path?
 
 #### 📋 Paste this into CloudShell

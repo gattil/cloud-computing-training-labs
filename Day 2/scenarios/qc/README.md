@@ -480,7 +480,7 @@ Duration: 41.20 ms   Billed duration: 42 ms   Resources configured: 512 MB   Max
 #### 🖱️ Do this
 
 1. Upload the damaged file to its own folder, never into `input/` (block below).
-2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/S4.fastq"}` (your own seat).
+2. Open the **Workflow** link → **Start execution** with the input `{"key": "s07/broken/S4.fastq"}` (your own seat). If your workflow has the `Map` state from stretch goal 1, it expects a list: use `{"keys": [{"key": "s07/broken/S4.fastq"}]}`.
 3. Look at the run. Did it follow your path?
 
 #### 📋 Paste this into CloudShell
