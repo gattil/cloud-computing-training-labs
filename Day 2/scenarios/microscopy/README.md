@@ -38,7 +38,7 @@ Wherever you see `s07`, read your own seat. Write each decision and its reason o
 
 ### 🖱️ Do this
 
-In CloudShell, in the `Day 2` folder (see the [Day 2 README](../../README.md)), run the setup. It takes about two minutes.
+In CloudShell, in the `Day 2` folder, with your seat's names loaded (steps 1 to 3 of the [Day 2 README](../../README.md)), run the setup. It takes about two minutes.
 
 ### 📋 Paste this into CloudShell
 
@@ -61,6 +61,8 @@ Your function's ARN (its full name; you need it in milestone 4):
 
   arn:aws:lambda:eu-west-1:...:function:s07-day2-process
 ```
+
+![CloudShell after ./setup.sh: "Your project is ready.", the four links and the function's ARN](../../img/setup-done.png)
 
 Send the four links to your teammates (team chat). Anyone can run `./setup.sh microscopy` again to see them: it never changes a project that already exists.
 
@@ -164,8 +166,11 @@ Your code needs Pillow, numpy and scipy. Lambda does not have them. A **layer** 
 
 1. In CloudShell, run the command below. It downloads the three libraries and publishes them as your layer `s07-day2-libs`. It takes about two minutes.
 2. Copy the last line it prints: the layer's ARN (its full name).
-3. Open the **Function** link from the setup. On the **Code** tab, scroll down to **Layers** and click **Add a layer**.
+3. Open the **Function** link from the setup. On the **Code** tab, scroll down to the **Layers** box and click **Edit**, then **Add a layer**.
 4. Choose **Specify an ARN**, paste the ARN, click **Verify**, then **Add**.
+5. Click **Save**.
+
+![Choose a layer box: Specify an ARN selected, the layer ARN pasted and verified (Python 3.12, x86_64)](../../img/microscopy-m2-layer.png)
 
 ### 📋 Paste this into CloudShell
 
@@ -195,6 +200,8 @@ Without the layer, the function test stops with `No module named 'numpy'`. More 
 
 A green bar: `Successfully updated the function s07-day2-process`.
 
+![Green bar at the top of the Lambda console: Successfully updated the function](../../img/deployed.png)
+
 ### 🖱️ Do this: run the function on one file
 
 1. Click the **Test** tab.
@@ -221,6 +228,8 @@ A green box, `Executing function: succeeded`. Click **Details**: your numbers pl
 `cells1` has 12 cells, `cells2` 25, `cells3` 40 (some touch, so a count close to that is fine).
 
 A red box means your code stopped: read the `errorMessage`. `Milestone 2: your analysis goes here` means you did not click **Deploy** yet.
+
+![Red test result whose errorMessage says: Milestone 2: your analysis goes here](../../img/test-failed.png)
 
 ### 🤔 Decide: how much memory, how long? (decision card 2)
 
@@ -300,7 +309,7 @@ write_result(...)   # at the "Milestone 3" comment: save the same dict that the 
 ### 🖱️ Do this: look at the table
 
 1. Open the **Table** link from the setup. You are on **Explore items**, with `s07-day2-results` selected.
-2. Under **Scan or query items**, keep **Scan** and click **Run**.
+2. Under **Scan, query or search items**, keep **Scan** and click **Run**.
 
 ### 👀 You should see
 
@@ -382,9 +391,11 @@ A `Task` state calls your function and passes the run input to it. `Retry` and `
 
 The picture next to the code now shows your states (your Task, and your failure path). A red mark in the code means the JSON is not valid: a missing comma or bracket is the usual reason.
 
+![Step Functions editor in Code view: the JSON on the left, the picture of the states on the right](../../img/workflow-code.png)
+
 ### 🖱️ Do this: start a run
 
-1. Click **Execute** (on the workflow's page the same button is called **Start execution**).
+1. Click **Execute**. A new browser tab opens with the **Start execution** box (on the workflow's page, the button **Start execution** opens the same box).
 2. In **Input**, delete what is there and paste the line below.
 3. Click **Start execution**.
 4. Do the same for `cells2` and `cells3`.
@@ -400,6 +411,8 @@ Use your own seat instead of `s07`.
 ### 👀 You should see
 
 The run's page, with the **Graph view**: green states worked; a red state shows its error when you click it. At the top: **Succeeded**.
+
+![A finished workflow run: Execution status Succeeded](../../img/workflow-run.png)
 
 ### ✅ Check
 

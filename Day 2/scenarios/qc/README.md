@@ -37,7 +37,7 @@ Wherever you see `s07`, read your own seat. Write each decision and its reason o
 
 ### 🖱️ Do this
 
-In CloudShell, in the `Day 2` folder (see the [Day 2 README](../../README.md)), run the setup. It takes about two minutes.
+In CloudShell, in the `Day 2` folder, with your seat's names loaded (steps 1 to 3 of the [Day 2 README](../../README.md)), run the setup. It takes about two minutes.
 
 ### 📋 Paste this into CloudShell
 
@@ -60,6 +60,8 @@ Your function's ARN (its full name; you need it in milestone 4):
 
   arn:aws:lambda:eu-west-1:...:function:s07-day2-process
 ```
+
+![CloudShell after ./setup.sh: "Your project is ready.", the four links and the function's ARN](../../img/setup-done.png)
 
 Send the four links to your teammates (team chat). Anyone can run `./setup.sh qc` again to see them: it never changes a project that already exists.
 
@@ -91,6 +93,10 @@ In CloudShell, one line per file:
 upload: scenarios/qc/data/input/S1.fastq to s3://.../s07/input/S1.fastq
 ```
 In the console: `S1.fastq`, `S2.fastq` and `S3.fastq` in the folder `input/`.
+
+![CloudShell: three upload lines, then ./check.sh store says 3 files in s01/input/](../../img/qc-m1-upload.png)
+
+![S3 console, folder input/: S1.fastq, S2.fastq and S3.fastq](../../img/qc-m1-files.png)
 
 > Always use the **Files** link. If you open S3 another way and see "Access denied", that is because you may only look into your own folder.
 
@@ -161,9 +167,13 @@ quals = lines[3::4]      # every 4th line, starting at the 4th: the quality lett
 2. Find `def analyse(data):`. Replace the line `raise NotImplementedError("Milestone 2: your analysis goes here")` with your own code. Keep the 4 spaces at the start of each line.
 3. Click **Deploy** (next to the editor). Until you do, AWS still runs the old code.
 
+![Lambda console, Code tab: handler.py in the editor, the Deploy and Test buttons on the left](../../img/qc-m2-code.png)
+
 ### 👀 You should see
 
 A green bar: `Successfully updated the function s07-day2-process`.
+
+![Green bar at the top of the Lambda console: Successfully updated the function](../../img/deployed.png)
 
 ### 🖱️ Do this: run the function on one file
 
@@ -171,6 +181,8 @@ A green bar: `Successfully updated the function s07-day2-process`.
 2. **Event name:** type `S1`.
 3. **Event JSON:** delete what is there and paste the line below.
 4. Click **Save**, then **Test**.
+
+![Test tab: Event name S1 and the Event JSON with the key of S1.fastq](../../img/qc-m2-test-event.png)
 
 ### 📋 Paste this into Event JSON
 
@@ -188,7 +200,11 @@ A green box, `Executing function: succeeded`. Click **Details**: your numbers pl
 {"reads": 60, "meanLength": 95.2, "gc": 48.31, "meanQuality": 34.9, "sampleId": "S1"}
 ```
 
+![Green test result: Executing function succeeded, with the response under Details](../../img/qc-m2-test-ok.png)
+
 A red box means your code stopped: read the `errorMessage`. `Milestone 2: your analysis goes here` means you did not click **Deploy** yet.
+
+![Red test result whose errorMessage says: Milestone 2: your analysis goes here](../../img/test-failed.png)
 
 ### 🤔 Decide: how much memory, how long? (decision card 2)
 
@@ -268,11 +284,13 @@ write_result(...)   # at the "Milestone 3" comment: save the same dict that the 
 ### 🖱️ Do this: look at the table
 
 1. Open the **Table** link from the setup. You are on **Explore items**, with `s07-day2-results` selected.
-2. Under **Scan or query items**, keep **Scan** and click **Run**.
+2. Under **Scan, query or search items**, keep **Scan** and click **Run**.
 
 ### 👀 You should see
 
 One row with `sampleId` `S1` and one column per number. Run the function test again: still one row, because the same key replaces the item.
+
+![DynamoDB Explore items after Run: Completed, one item returned, sampleId S1](../../img/qc-m3-table.png)
 
 If the function test shows `is not JSON serializable`, your result holds something that is not a number, text, list or dict. Turn it into one of those.
 
@@ -350,12 +368,16 @@ A `Task` state calls your function and passes the run input to it. `Retry` and `
 
 The picture next to the code now shows your states (your Task, and your failure path). A red mark in the code means the JSON is not valid: a missing comma or bracket is the usual reason.
 
+![Step Functions editor in Code view: the JSON on the left, the picture of the states on the right](../../img/workflow-code.png)
+
 ### 🖱️ Do this: start a run
 
-1. Click **Execute** (on the workflow's page the same button is called **Start execution**).
+1. Click **Execute**. A new browser tab opens with the **Start execution** box (on the workflow's page, the button **Start execution** opens the same box).
 2. In **Input**, delete what is there and paste the line below.
 3. Click **Start execution**.
 4. Do the same for `S2` and `S3`.
+
+![Start execution box: the Input holds the key of S1.fastq](../../img/qc-m4-start.png)
 
 ### 📋 Paste this into Input
 
@@ -368,6 +390,8 @@ Use your own seat instead of `s07`.
 ### 👀 You should see
 
 The run's page, with the **Graph view**: green states worked; a red state shows its error when you click it. At the top: **Succeeded**.
+
+![A finished workflow run: Execution status Succeeded](../../img/workflow-run.png)
 
 ### ✅ Check
 
