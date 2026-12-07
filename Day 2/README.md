@@ -70,7 +70,7 @@ Open your scenario's README. It has Step 0 (open your terminal), the setup, the 
 
 ## Share the work
 
-Every milestone starts with a **Who does this?** box. Fill in names before you start: some tasks run in parallel (code, table design, diagram).
+Every milestone starts with a **Who does this?** line or table. Before you start a milestone, agree out loud who does what: some tasks run in parallel (code, table design, diagram).
 
 **One owner per thing.** The box names an owner for the function and one for the workflow. Only the owner types there. If two people change the same function at the same time, the last one to save wins and the other's work is gone. Teammates work out their part (memory and timeout, the table design, the failure path), tell the owner, and reload the page to see the newest version.
 

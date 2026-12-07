@@ -84,7 +84,7 @@ All commands on this page run in this `Day 2` folder.
 
 ## Setup: create the empty project (once per team)
 
-**Who does this?** One person: ______
+**Who does this?** One person.
 
 ### 🖱️ Do this
 
@@ -124,7 +124,7 @@ From here on you work in the **AWS console**, in your browser. CloudShell is onl
 
 **Goal:** your three result files are in your seat's storage folder, `s07/input/`.
 
-**Who does this?** One person: ______ (the others start reading milestone 2)
+**Who does this?** One person. The others start reading milestone 2.
 
 ### 🖱️ Do this
 
@@ -176,13 +176,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** your function reads one result file, checks it and returns the sample's new state.
 
-**Who does this?** These run in parallel:
+**Who does this?** Agree who takes which track. They run in parallel.
 
-| Track | Task | Name |
-|---|---|---|
-| A | Owner of the function: writes `analyse()` in the Lambda console | |
-| B | Agrees on the rules and states (below), then decision card 3 (milestone 3) | |
-| C | Draws the pipeline diagram on the pitch template; decision card 2 (tells A the choice) | |
+| Track | Task |
+|---|---|
+| A | Owner of the function: writes `analyse()` in the Lambda console |
+| B | Agrees on the rules and states (below), then decision card 3 (milestone 3) |
+| C | Draws the pipeline diagram on the pitch template; decision card 2 (tells A the choice) |
 
 **Your rules.** Your team decides which states a sample can have (for example `passed` and `needs_review`) and when a result passes. For example: all three assays present, purity between 1.8 and 2.0, RIN at least 7. Write the rules on your pitch template.
 
@@ -291,13 +291,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** each time the function checks a result file, the sample's new state is saved as one item in your table `s07-day2-results`.
 
-**Who does this?**
+**Who does this?** Agree who takes which track.
 
-| Track | Task | Name |
-|---|---|---|
-| A | Owner of the function: adds the `write_result(...)` call | |
-| B | Decision card 3: what is in each item (tells A) | |
-| C | Finds the items in the DynamoDB console | |
+| Track | Task |
+|---|---|
+| A | Owner of the function: adds the `write_result(...)` call |
+| B | Decision card 3: what is in each item (tells A) |
+| C | Finds the items in the DynamoDB console |
 
 `write_result(item)` is already in `handler.py`. It saves a dict as one item. Every item needs a `"sampleId"`: it is the table's key, so a new result for `S1` updates (replaces) its state.
 
@@ -371,13 +371,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** a workflow runs "result arrives → validate → update sample" for each result file you give it, and when the check fails, the workflow follows the path your team chose.
 
-**Who does this?**
+**Who does this?** Agree who takes which track.
 
-| Track | Task | Name |
-|---|---|---|
-| B | Owner of the workflow: decision card 4, drafts the workflow and puts it into the console | |
-| A | Helps B check the draft against decision card 4. If your choice needs a change in the function, A makes it | |
-| C | Starts runs and watches them | |
+| Track | Task |
+|---|---|
+| B | Owner of the workflow: decision card 4, drafts the workflow and puts it into the console |
+| A | Helps B check the draft against decision card 4. If your choice needs a change in the function, A makes it |
+| C | Starts runs and watches them |
 
 The workflow gets one file per run, as `{"key": "s07/input/S1.csv"}`. It may only call your function: saving is the function's job (milestone 3).
 

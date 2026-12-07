@@ -77,7 +77,7 @@ All commands on this page run in this `Day 2` folder.
 
 ## Setup: create the empty project (once per team)
 
-**Who does this?** One person: ______
+**Who does this?** One person.
 
 ### 🖱️ Do this
 
@@ -117,7 +117,7 @@ From here on you work in the **AWS console**, in your browser. CloudShell is onl
 
 **Goal:** your three images are in your seat's storage folder, `s07/input/`.
 
-**Who does this?** One person: ______ (the others start reading milestone 2)
+**Who does this?** One person. The others start reading milestone 2.
 
 ### 🖱️ Do this
 
@@ -169,13 +169,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** your function reads one image and returns its cell count.
 
-**Who does this?** These run in parallel:
+**Who does this?** Agree who takes which track. They run in parallel.
 
-| Track | Task | Name |
-|---|---|---|
-| A | Owner of the function: writes `analyse()` in the Lambda console | |
-| B | Designs the table: decision card 3 (milestone 3) | |
-| C | Runs `./layer.sh` and attaches the layer; then the diagram and decision card 2 (tells A the choice) | |
+| Track | Task |
+|---|---|
+| A | Owner of the function: writes `analyse()` in the Lambda console |
+| B | Designs the table: decision card 3 (milestone 3) |
+| C | Runs `./layer.sh` and attaches the layer; then the diagram and decision card 2 (tells A the choice) |
 
 **Only A types in the function.** The console has no "undo" between people: if two of you edit the same function at once, the last one to click **Deploy** wins. The others open the same page to read, and reload it to see A's newest code.
 
@@ -314,13 +314,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** each time the function runs, its result is saved as one item in your table `s07-day2-results`.
 
-**Who does this?**
+**Who does this?** Agree who takes which track.
 
-| Track | Task | Name |
-|---|---|---|
-| A | Owner of the function: adds the `write_result(...)` call | |
-| B | Decision card 3: what is in each item (tells A) | |
-| C | Finds the items in the DynamoDB console | |
+| Track | Task |
+|---|---|
+| A | Owner of the function: adds the `write_result(...)` call |
+| B | Decision card 3: what is in each item (tells A) |
+| C | Finds the items in the DynamoDB console |
 
 `write_result(item)` is already in `handler.py`. It saves a dict as one item. Every item needs a `"sampleId"`: it is the table's key, so a second result for `cells1` replaces the first.
 
@@ -394,13 +394,13 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 
 **Goal:** a workflow processes each file you give it, and when the function fails, the workflow follows the path your team chose.
 
-**Who does this?**
+**Who does this?** Agree who takes which track.
 
-| Track | Task | Name |
-|---|---|---|
-| B | Owner of the workflow: decision card 4, drafts the workflow and puts it into the console | |
-| A | Helps B check the draft against decision card 4. If your choice needs a change in the function, A makes it | |
-| C | Starts runs and watches them | |
+| Track | Task |
+|---|---|
+| B | Owner of the workflow: decision card 4, drafts the workflow and puts it into the console |
+| A | Helps B check the draft against decision card 4. If your choice needs a change in the function, A makes it |
+| C | Starts runs and watches them |
 
 The workflow gets one file per run, as `{"key": "s07/input/cells1.png"}`. It may only call your function: saving is the function's job (milestone 3).
 
