@@ -3,10 +3,25 @@
 The microscope saves grayscale images of cells. Your pipeline counts the cells in each image and keeps the measurements in a table.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    I["s07/input/cells1.png"] --> P["s07-day2-process (count cells)"]
-    P --> R["s07-day2-results (one item per image)"]
-    W["workflow s07-day2-pipeline"] -.->|calls| P
+    subgraph W["`**Workflow** – repeats this for every file _(Step Functions)_`"]
+        A["`**1. File arrives**
+a cell image
+from the microscope
+_S3 folder_`"] --> B["`**2. Your code runs**
+counts the cells
+and measures them
+_Lambda function_`"]
+        B --> C["`**3. Result saved**
+one row
+per image
+_DynamoDB table_`"]
+    end
 ```
 
 ## How to read this page

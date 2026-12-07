@@ -3,10 +3,25 @@
 The lab's instruments write one result file per sample (DNA concentration, purity, RNA quality). Your pipeline checks each result file as it arrives and keeps the state of every sample in a table: result arrives → validate → update sample.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    I["s07/input/S1.csv"] --> P["s07-day2-process (validate)"]
-    P --> R["s07-day2-results (state of each sample)"]
-    W["workflow s07-day2-pipeline"] -.->|calls| P
+    subgraph W["`**Workflow** – repeats this for every file _(Step Functions)_`"]
+        A["`**1. File arrives**
+a result file
+from an instrument
+_S3 folder_`"] --> B["`**2. Your code runs**
+checks the values,
+decides the state
+_Lambda function_`"]
+        B --> C["`**3. Result saved**
+the state
+of each sample
+_DynamoDB table_`"]
+    end
 ```
 
 ## How to read this page

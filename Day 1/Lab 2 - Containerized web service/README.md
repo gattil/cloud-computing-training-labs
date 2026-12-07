@@ -345,17 +345,23 @@ Stop any local service first (`Ctrl+C`). Then run:
 5. It prints the URL and a ready-to-use curl command.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    subgraph CS["CloudShell"]
-        D["docker build"]
-    end
-    subgraph ECR["ECR (registry)"]
-        I["image s07-lab2"]
-    end
-    subgraph L["AWS Lambda"]
-        S["s07-fasta-service + public URL"]
-    end
-    D -->|push| I -->|run| S
+    A["`**1. Pack**
+docker build puts your app
+and its libraries in an image
+_in CloudShell_`"] -->|"push"| B["`**2. Store**
+the image
+waits here
+_ECR: image registry_`"]
+    B -->|"run"| C["`**3. Serve**
+Lambda starts the image
+and gives it a public URL
+_Lambda_`"]
 ```
 
 The first run takes a few minutes. At the end you see something like this (your URL is different):

@@ -3,10 +3,24 @@
 Today your team builds a small pipeline in the cloud and presents it at the end. The same four steps work for every team: **store** the data, **process** it in a function, **record** the results in a table, **chain** the steps in a workflow. At each step your team makes one real decision and writes down why.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    S["Storage (S3): s07/input"] -->|file| F["Function (Lambda): s07-day2-process"]
-    F -->|save| T["Table (DynamoDB): s07-day2-results"]
-    W["Workflow (Step Functions): s07-day2-pipeline"] -.->|runs| F
+    subgraph W["`**4. Chain** – a workflow runs steps 1-3 for every file _(Step Functions)_`"]
+        A["`**1. Store**
+your data files
+_S3: folders in the cloud_`"] -->|"one file"| B["`**2. Process**
+your Python code
+reads the file
+_Lambda: a function_`"]
+        B -->|"result"| C["`**3. Record**
+one row
+per sample
+_DynamoDB: a table_`"]
+    end
 ```
 
 - **S3**: storage for files, in folders. Your team has one folder, named after your seat.

@@ -3,10 +3,25 @@
 FASTQ files arrive from the sequencer. Your pipeline computes quality numbers for each sample (read count, read length, GC content, base quality) and keeps them in a table.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    I["s07/input/S1.fastq"] --> P["s07-day2-process (QC)"]
-    P --> R["s07-day2-results (one item per sample)"]
-    W["workflow s07-day2-pipeline"] -.->|calls| P
+    subgraph W["`**Workflow** – repeats this for every file _(Step Functions)_`"]
+        A["`**1. File arrives**
+a FASTQ file
+from the sequencer
+_S3 folder_`"] --> B["`**2. Your code runs**
+counts reads, length,
+GC content, quality
+_Lambda function_`"]
+        B --> C["`**3. Result saved**
+one row
+per sample
+_DynamoDB table_`"]
+    end
 ```
 
 ## How to read this page

@@ -356,16 +356,22 @@ In this course, each student is a **seat**, for example `s07`. Everything you de
 5. The function runs with a **role** that was prepared for you in advance (`<seat>-lambda-exec`). A role says what the function is allowed to do. Yours may only write logs.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart LR
-    subgraph CS["CloudShell"]
-        C["your code + template.yaml"]
-    end
-    subgraph AWS["AWS (eu-west-1)"]
-        subgraph ST["stack s07-lab1"]
-            F["function s07-fasta-validator"]
-        end
-    end
-    C -->|sam deploy| F
+    A["`**1. Your code**
+lambda_function.py
+and template.yaml
+_in CloudShell_`"] -->|"sam deploy"| B["`**2. AWS builds it**
+creates a stack
+_CloudFormation_`"]
+    B --> C["`**3. Your function**
+ready to run
+in the cloud
+_Lambda_`"]
 ```
 
 It takes about one minute. At the end it prints a command, like this (with your seat):
