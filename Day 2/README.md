@@ -2,38 +2,36 @@
 
 Today your team builds a small pipeline in the cloud and presents it at the end. The same four steps work for every team: **store** the data, **process** it in a function, **record** the results in a table, **chain** the steps in a workflow. At each step your team makes one real decision and writes down why.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 400
----
-flowchart LR
-    subgraph W["`**4. Chain** – a workflow runs steps 1-3 for every file _(Step Functions)_`"]
-        A["`**1. Store**
-your data files
-_S3: folders in the cloud_`"] -->|"one file"| B["`**2. Process**
-your Python code
-reads the file
-_Lambda: a function_`"]
-        B -->|"result"| C["`**3. Record**
-one row
-per sample
-_DynamoDB: a table_`"]
-    end
-```
+![Starting diagram: your team uploads files to an S3 folder, a Step Functions workflow calls a Lambda function for each file, the function reads one file and writes one item to a DynamoDB table. Yellow cards and dashed boxes are left for your team to fill in.](img/architecture-overview.png)
 
-- **S3**: storage for files, in folders. Your team has one folder, named after your seat.
-- **Lambda**: runs your code only when it is called (you know it from Day 1).
-- **DynamoDB**: a table in the cloud. One row ("item") per sample.
-- **Step Functions**: a workflow. It calls your function in order and decides what happens when something fails.
+This is the **starting diagram** for every team. The solid parts are fixed: they are what `./setup.sh` creates and what runs at the end of milestone 4. The yellow cards and the dashed boxes are yours: fill them in as you make each decision, and use the result for your pitch. Your scenario README has the same diagram with your own files. To edit it, download [`architecture.drawio`](architecture.drawio) and open it at [app.diagrams.net](https://app.diagrams.net) (it has one page per scenario).
+
+### The services you use today
+
+Each service has an icon. You find the same icon in the AWS console, in the docs and on every AWS diagram.
+
+| | Service | What it does for you | Find it in the console |
+|---|---|---|---|
+| ![S3 icon](img/aws/s3.png) | **Amazon S3** | Storage for files, in folders. Your team has one folder, named after your seat. | Search **S3** in the search bar at the top |
+| ![Lambda icon](img/aws/lambda.png) | **AWS Lambda** | Runs your code only when it is called (you know it from Day 1). | Search **Lambda** |
+| ![DynamoDB icon](img/aws/dynamodb.png) | **Amazon DynamoDB** | A table in the cloud. One row ("item") per sample. | Search **DynamoDB**, then **Tables** |
+| ![Step Functions icon](img/aws/step-functions.png) | **AWS Step Functions** | A workflow. It calls your function in order and decides what happens when something fails. | Search **Step Functions**, then **State machines** |
+| ![CloudShell icon](img/aws/cloudshell.png) | **AWS CloudShell** | A terminal in your browser, already signed in to your seat. | The **>_** icon at the top of the console |
+
+You meet these in the stretch goals and the pitch:
+
+| | Service | What it does | Where you meet it |
+|---|---|---|---|
+| ![ECR icon](img/aws/ecr.png) | **Amazon ECR** | Stores container images | Stretch goal 4 (`./container.sh`) |
+| ![ECS icon](img/aws/ecs.png) | **Amazon ECS** | Runs containers that are always on or run longer than Lambda allows | Toolbox tour (demo), pitch section 4 |
+| ![SQS icon](img/aws/sqs.png) | **Amazon SQS** | A queue that holds work until there is capacity | Pitch section 4 |
 
 ## The day
 
 | Time | Block |
 |---|---|
 | 15 min | Toolbox tour (instructor): S3, Lambda (code in the console, layers, containers), DynamoDB, Step Functions, ECS (demo), a web page for the Lab 1 function ([Day 1, Lab 3](../Day%201/Lab%203%20-%20Web%20function/README.md)). Why the cloud for prototyping: pay per use, visible cost. |
-| 15 min | Teams form, pick a scenario, sketch the pipeline on the [pitch template](pitch-template.md), one service per box |
+| 15 min | Teams form, pick a scenario, sketch the pipeline on the [pitch template](pitch-template.md), starting from your scenario's starting diagram |
 | 1h 45 min | Milestones 1-4, then a stretch goal. We check-in after approx 1h |
 | 15 min | Prepare the pitch from your decision cards |
 | 20 min | Presentations: about 6 minutes per team plus questions |

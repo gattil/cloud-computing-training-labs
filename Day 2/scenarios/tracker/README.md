@@ -2,27 +2,9 @@
 
 The lab's instruments write one result file per sample (DNA concentration, purity, RNA quality). Your pipeline checks each result file as it arrives and keeps the state of every sample in a table: result arrives → validate → update sample.
 
-```mermaid
----
-config:
-  flowchart:
-    wrappingWidth: 400
----
-flowchart LR
-    subgraph W["`**Workflow** – repeats this for every file _(Step Functions)_`"]
-        A["`**1. File arrives**
-a result file
-from an instrument
-_S3 folder_`"] --> B["`**2. Your code runs**
-checks the values,
-decides the state
-_Lambda function_`"]
-        B --> C["`**3. Result saved**
-the state
-of each sample
-_DynamoDB table_`"]
-    end
-```
+![Your starting diagram: you upload the result files to an S3 folder; a Step Functions workflow calls your Lambda function for each file; the function reads one file and writes one item to a DynamoDB table. The yellow cards and dashed boxes are for your team to fill in.](../../img/architecture-tracker.png)
+
+This is your **starting diagram**. The solid parts are what you build in milestones 1-4. Fill in a yellow card each time you make a decision, and draw your failure path (card 4) in the dashed box. To edit it, download [`architecture.drawio`](../../architecture.drawio), open it at [app.diagrams.net](https://app.diagrams.net) and pick the page **tracker**. The [overview](../../README.md#the-services-you-use-today) shows each service's icon and where to find it in the console.
 
 ## How to read this page
 
@@ -182,7 +164,7 @@ New CloudShell tab, or signed in again? Run [Step 0](#step-0-open-your-terminal-
 |---|---|
 | A | Owner of the function: writes `analyse()` in the Lambda console |
 | B | Agrees on the rules and states (below), then decision card 3 (milestone 3) |
-| C | Draws the pipeline diagram on the pitch template; decision card 2 (tells A the choice) |
+| C | Fills in the starting diagram (top of this page) for the pitch; decision card 2 (tells A the choice) |
 
 **Your rules.** Your team decides which states a sample can have (for example `passed` and `needs_review`) and when a result passes. For example: all three assays present, purity between 1.8 and 2.0, RIN at least 7. Write the rules on your pitch template.
 

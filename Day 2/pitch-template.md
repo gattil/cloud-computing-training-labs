@@ -4,12 +4,9 @@ One page, about 6 minutes. Fill it in from your decision cards; anyone in the te
 
 ## 1. Our pipeline
 
-Draw one box per service and an arrow for each step. Mark what really runs today and what is only an idea.
+Start from your scenario's starting diagram (in your scenario README, or page **qc**, **microscopy** or **tracker** of [`architecture.drawio`](architecture.drawio) at [app.diagrams.net](https://app.diagrams.net)). Fill in the yellow cards, draw your failure path in the dashed box, and mark what really runs today and what is only an idea.
 
-```
- [ storage ] ──▶ [ function ] ──▶ [ table ]
-        ▲ [ workflow ] calls the function for each file
-```
+![The starting diagram, the same for every scenario](img/architecture-overview.png)
 
 What it does in one sentence: ____________________________________________
 
