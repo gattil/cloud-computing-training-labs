@@ -54,6 +54,12 @@ Result:  Failed. 1 of 3 sequences failed.
 
 ## How the Pieces Fit Together
 
+![Lab 3 architecture: your browser calls the Web Function s07-fasta-check over HTTPS; it invokes your Lab 1 function s07-fasta-validator once per sequence; both write logs to CloudWatch; the Web Function runs as the IAM role s07-lambda-exec; ./deploy.sh uploads the code to S3 and CloudFormation stack s07-lab3 creates the Web Function.](../img/lab3-architecture.png)
+
+**Solid arrows** are what happens when you use the page. **Dashed arrows** are set up once, by `./deploy.sh`, or run in the background (logs). The source is [`lab3-architecture.drawio`](../img/lab3-architecture.drawio): open it at [app.diagrams.net](https://app.diagrams.net) to change it.
+
+What happens inside one request, step by step:
+
 ```mermaid
 sequenceDiagram
     participant Browser
